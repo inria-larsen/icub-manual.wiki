@@ -1,8 +1,5 @@
 Follow these guidelines for the installation on Ubuntu 14.04
 
-Install YARP
-----------------
-
 1) Prepare the machine by installing the libraries that you need to compile the systems. You can do it either automatically (not advised) or manually (advised).
 
 Automatically:
