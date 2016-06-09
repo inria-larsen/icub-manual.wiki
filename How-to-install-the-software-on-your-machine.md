@@ -105,8 +105,8 @@ make
 ```
 
 We advise to either:
-1) NOT install - keep a local copy of your binary and add the /bin folder to your PATH
-2) install locally in a folder that you can easily access with your account and not as root: for example, /home/icub/software, and not the default /usr/local.
+1. NOT install - keep a local copy of your binary and add the /bin folder to your PATH
+2. install locally in a folder that you can easily access with your account and not as root: for example, /home/icub/software, and not the default /usr/local.
 This can be done by changing the flag CMAKE_INSTALL_PREFIX when you do ccmake.
 If you keep /usr/local, then you will have to install by doing sudo make install.
 If you change into /home/icub/software (or any path in your home), then you can install with a simple make install (without sudo). 
