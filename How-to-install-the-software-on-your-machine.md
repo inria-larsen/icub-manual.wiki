@@ -6,17 +6,19 @@ Prepare the machine by installing the libraries that you need to compile the sys
 Automatically:
 The dependencies for yarp and icub-main can be retrieved automatically by doing apt-get of the debian package icub-common:
 
+```
 sudo apt-get install icub-common
+```
 
 For further instructions on http://wiki.icub.org/wiki/Linux:Installation_from_sources
 
 Manually:
 The list of dependencies is in the script file used to build icub-common: 
-
 https://github.com/robotology/icub-packaging/blob/master/linux/config.sh#L22
 
 We advise you to manually update your dependencies following the list on the script, by using the instructions below:
 
+```
 sudo apt-get install subversion git cmake cmake-curses-gui
 sudo apt-get install wget unzip openssh-server
 sudo apt-get install sphinx-common python-dev python-numpy python-tk
@@ -34,6 +36,7 @@ sudo apt-get install freeglut3-dev
 sudo apt-get install libtinyxml-dev 
 sudo apt-get install libgoocanvasmm-dev
 sudo apt-get install swig
+```
 
 ## 2) IPOPT
 IPOPT is an optimization library used in many icub modules, such as the kinematics and Cartesian modules. 
@@ -43,27 +46,35 @@ http://www.coin-or.org/download/source/Ipopt/
 
 You can follow the instructions for the installation here: http://wiki.icub.org/wiki/Installing_IPOPT
 
+```
 cd /home/icub/software/src
 wget http://www.coin-or.org/download/source/Ipopt/Ipopt-3.11.7.zip
 unzip Ipopt-3.11.7
 ln -s Ipopt-3.11.7 Ipopt
+```
 
 Enter the folder Ipopt/ThirdParty and get the updates for ASL, Blas, Lapack, Metis, Mumps.
 To build IPOPT, you need to create the usual /build folder and add it to your bashrc with a dedicated environment variable.
 
+```
 export IPOPT_DIR = /home/icub/software/src/Ipopt/build 
+```
 
 To build, do:
+```
 cd Ipopt
 mkdir build
 cd build
 ../configure 
 make
+```
 
 If you are having compilation errors due to some missing random generators, this is probably due to a g++ conflict (see this post for more info: https://github.com/JuliaOpt/Ipopt.jl/issues/13).
 We solved it by doing:
 
+```
 ../configure coin_skip_warn_cxxflags=yes
+```
 
 Then make normally.
 At the end, you may need to update some environmental variables in your bashrc.
@@ -74,11 +85,13 @@ The project github repository is here: https://github.com/robotology/yarp
 The detailed instructions for the installations are described here: http://www.yarp.it/install_yarp_linux.html
 Quick instructions:
 
+```
 cd /home/icub/software/src
 git clone https://github.com/robotology/yarp
 cd yarp
 mkdir build
 ccmake .. 
+```
 
 When you configure the cmake, you can choose to specify a specific location for the installation by changing the variable CMAKE_INSTALL_PREFIX.
 You should also set some flags CREATE_GUIS=on to enable the graphical user interfaces (GUI) and CREATE_LIB_MATH=on to enable the mathematical library.
@@ -86,8 +99,10 @@ If you are not sure what other flags do, don't change the default values.
 
 You can now compile:
 
+```
 make
 <OPTIONAL> make install
+```
 
 We advise to either:
 1) NOT install - keep a local copy of your binary and add the /bin folder to your PATH
@@ -97,9 +112,10 @@ If you keep /usr/local, then you will have to install by doing sudo make install
 If you change into /home/icub/software (or any path in your home), then you can install with a simple make install (without sudo). 
 The advantage of having installed binaries is that you can test compiled versions without overwriting a functioning binary (useful for debugging).
 If you choose /home/icub/software as installation prefix, once you do make install you will have the following folders:
+```
 /home/icub/software/bin => to be added to PATH
 /home/icub/software/lib => to be added to LD_LIBRARY_PATH
-
+```
 
 
 ## 4) Install ICUB
@@ -108,26 +124,32 @@ The project github repository is here: https://github.com/robotology/icub-main
 Detailed instructions for the installation are here: http://wiki.icub.org/wiki/Linux:Installation_from_sources
 Quick instructions:
 
+```
 cd /home/icub/software/src
 git clone https://github.com/robotology/icub-main
 cd icub-main
 mkdir build
 cd build
 ccmake ..
+```
 
 Again, there are some flags to be set.
 If you choose the local installation, change CMAKE_INSTALL_PREFIX to /home/icub/software or to the location of your choice.
 For the flags, set:
 
+```
 ENABLE_icubmod_cartesiancontrollerclient ON
 ENABLE_icubmod_cartesiancontrollerserver ON
 ENABLE_icubmod_gazecontrollerclient      ON
 ICUB_SHARED_LIBRARY ON
+```
 
 Now you can compile:
 
+```
 make
 <OPTIONAL> make install
+```
 
 Remember to do make install only if you choose to install on a local folder.
 
@@ -136,58 +158,78 @@ Remember to do make install only if you choose to install on a local folder.
 The best way to test your installation is to run one of the tutorials.
 Download the project here: https://github.com/robotology/icub-tutorials
 
+```
 cd /home/icub/software/src
 git clone https://github.com/robotology/icub-tutorials
+```
 
 Try motorControlBasic:
+```
 cd motorControlBasic
 mkdir build
 cd build
 ccmake ..
 make
+```
 
 This will create an executable tutorial_arm.
 To test it, you need to launch yarp and the iCub simulator first.
 
 => on terminal tab 1:
+``` 
 yarpserver
+```
 => on terminal tab 2:
+```
 iCub_SIM
+```
 
 You need to check the name of your robot now. 
 => on terminal tab 3:
+```
 yarp name list
+```
 
 There should be several ports starting with the name of your robot, for example: /icubSim/torso/state:o , which means icubSim = name of the robot, torso = body part, state = joint encoders position, o=output (it means that we can read the output streaming from this port).
 
 You can now launch tutorial_arm with the correct name of the robot:
 => on terminal tab 4:
+```
 ./tutorial_arm --robot icubSim
+```
 
 The robot should move its right arm. If so, congratulations! You can move the arm sending joint positions. Press CTRL+C to stop moving the arm by closing the thread.
 
 Now let's verify if we can control the Cartesian position of the end-effector.
 We need to try the tutorial named motorControlAdvanced.
 
+```
 cd motorControlAdvanced
 mkdir build
 cd build
 ccmake ..
 make
+```
 
 Check the instructions on tutorial_cartesian_interface.cpp to discover why we need to launch two more modules. In short, do:
 
 => on terminal tab 4:
+```
 simCartesianControl
+```
 => on terminal tab 5:
+```
 iKinCartesianSolver --context simCartesianControl --part left_arm
+```
 
 If you get an error in luanching this module, for example it attempts to open a port with icub and not icubSim, then look for the file cartesianSolver.ini (in my case it is in /home/icub/software/share/iCub/robots/iCubNancy01) and then change the robot name inside into icubSim.
 
 Now you can launch the tutorial:
 
 => on terminal tab 6:
+```
 ./tutorial_cartesian_interface 
+```
 
 You should see the iCub arm moving making a circle. Congratulations! Your system is set up and you can start coding.
 
@@ -196,11 +238,13 @@ Please read these pages to get more information about YARP and iCub libraries!!!
 
 I strongly recommend to read all tutorials (especially the code), in this order:
 
+```
 misc/relay => shows how to read from a YARP port and write on a YARP port
 rateThread => shows how to play with Threads
 motorControlBasic => joint position control
 motorControlAdvanced => cartesian control of the hands
 motorControlImpedance => compliant control
+```
 
 These are the basics for starting to control the robot (simulated or real).
 
