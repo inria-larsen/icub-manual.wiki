@@ -324,10 +324,40 @@ export GAZEBO_PLUGIN_PATH=$GAZEBO_PLUGIN_PATH:/home/icub/software/lib
 To import iCub in gazebo, now you need to download its simulation files.
 The project is here: https://github.com/robotology/icub-gazebo
 Follow the readme in the github project for the installations instructions.
+Quick instructions:
+```
+git clone https://github.com/robotology-playground/icub-gazebo.git
+```
+Then simply add some lines to the bashrc.
 
+At the end of this process, you should have the following lines in the bashrc related to gazebo:
+```
+#GAZEBO VARIABLES
+#----------------------------------------
+export GAZEBO_PLUGIN_PATH=$GAZEBO_PLUGIN_PATH:/home/icub/software/lib
 
+if [ -z "$GAZEBO_MODEL_PATH" ]; then
+    export GAZEBO_MODEL_PATH=/home/icub/software/src/icub-gazebo
+else
+    export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/home/icub/software/src/icub-gazebo
+fi
+```
 
-
+To start gazebo with iCub, just launch:
+=> on terminal 1:
+```
+yarpserver
+```
+=> on terminal 2:
+```
+gazebo
+```
+Then select one of the iCubs in the model list. For example, iCub with hands. You can start moving the robot joints using the motor-gui interface:
+=> on terminal 3:
+```
+yarpmotorgui
+```
+type the robot name iCubGazeboSim then play!
 
 ## 7) Install CODYCO 
 
