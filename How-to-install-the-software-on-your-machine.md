@@ -38,6 +38,13 @@ sudo apt-get install libgoocanvasmm-dev
 sudo apt-get install swig
 ```
 
+At some point YARP and iCub asks for the name of the robot. This is a variable that is used to identify in priority the configuration files of your robot. Our robot is iCubNancy01.
+To automatize the compilation, just modify the bashrc adding:
+```
+export YARP_ROBOT_NAME=iCubNancy01
+```
+
+
 ## 2) IPOPT
 IPOPT is an optimization library used in many icub modules, such as the kinematics and Cartesian modules. 
 The only option here is to install it manually. From the list of dependencies we know that the recommended version is Ipopt-3.11.7.
@@ -95,6 +102,7 @@ cd /home/icub/software/src
 git clone https://github.com/robotology/yarp
 cd yarp
 mkdir build
+cd build
 ccmake .. 
 ```
 
@@ -121,6 +129,17 @@ If you choose /home/icub/software as installation prefix, once you do make insta
 /home/icub/software/bin => to be added to PATH
 /home/icub/software/lib => to be added to LD_LIBRARY_PATH
 ```
+
+In your bashrc, you should have the following variables now:
+```
+export YARP_ROBOT_NAME=iCubNancy01
+export YARP_DIR=/home/icub/software/src/yarp/build
+export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/icub/software/share/yarp
+export PATH=$PATH:/home/icub/software/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/icub/software/lib
+```
+Note that if you choose to not do make install, then you have to add the /bin and /lib folders inside your /build.
+
 
 ## 4) Install ICUB
 
@@ -156,6 +175,18 @@ make
 ```
 
 Remember to do make install only if you choose to install on a local folder.
+
+Now you should have the following environmental variables in your bashrc:
+```
+export ICUB_DIR=/home/icub/software/src/icub-main/build/
+export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/icub/software/share/yarp:/home/icub/software/share/iCub
+```
+If you installed everything in /home/icub/software, then PATH and LD_LIBRARY_PATH are already ok:
+```
+export PATH=$PATH:/home/icub/software/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/icub/software/lib:/home/icub/software/src/Ipopt/build/lib
+```
+
 
 ## 5) Test your installation
 
