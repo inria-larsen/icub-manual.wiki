@@ -1,6 +1,7 @@
 Follow these guidelines for the installation on Ubuntu 14.04
 
-1) Prepare the machine by installing the libraries that you need to compile the systems. You can do it either automatically (not advised) or manually (advised).
+## 1) Dependencies
+Prepare the machine by installing the libraries that you need to compile the systems. You can do it either automatically (not advised) or manually (advised).
 
 Automatically:
 The dependencies for yarp and icub-main can be retrieved automatically by doing apt-get of the debian package icub-common:
@@ -34,7 +35,8 @@ sudo apt-get install libtinyxml-dev
 sudo apt-get install libgoocanvasmm-dev
 sudo apt-get install swig
 
-2) Install IPOPT
+## 2) IPOPT
+IPOPT is an optimization library used in many icub modules, such as the kinematics and Cartesian modules. 
 The only option here is to install it manually. From the list of dependencies we know that the recommended version is Ipopt-3.11.7.
 The source files in case you want to try other versions are here: 
 http://www.coin-or.org/download/source/Ipopt/
@@ -67,8 +69,7 @@ Then make normally.
 At the end, you may need to update some environmental variables in your bashrc.
 
 
-3) Install YARP
-
+## 3) Install YARP
 The project github repository is here: https://github.com/robotology/yarp
 The detailed instructions for the installations are described here: http://www.yarp.it/install_yarp_linux.html
 Quick instructions:
@@ -101,7 +102,7 @@ If you choose /home/icub/software as installation prefix, once you do make insta
 
 
 
-4) Install ICUB
+## 4) Install ICUB
 
 The project github repository is here: https://github.com/robotology/icub-main
 Detailed instructions for the installation are here: http://wiki.icub.org/wiki/Linux:Installation_from_sources
@@ -130,8 +131,7 @@ make
 
 Remember to do make install only if you choose to install on a local folder.
 
-
-5) Test your installation
+## 5) Test your installation
 
 The best way to test your installation is to run one of the tutorials.
 Download the project here: https://github.com/robotology/icub-tutorials
@@ -205,7 +205,12 @@ motorControlImpedance => compliant control
 These are the basics for starting to control the robot (simulated or real).
 
 
-6) Install CODYCO 
+## 6) Install Gazebo simulator 
+
+The default simulator coming with icub-main, iCub_SIM, is based on ODE. It is very practical if you want to test some robot movements (e.g., hand gestures, gaze) and also the camera view from the robot eyes. However, if you are interested in whole-body movements, leg movements, forces etc, then you need a better simulator, like Gazebo.
+
+
+## 7) Install CODYCO 
 
 If you want to install the Matlab and Simulink interface for iCub, then you need to install also the CODYCO project modules.
 The project repository is here: https://github.com/robotology/codyco-superbuild
@@ -213,7 +218,7 @@ Please follow the github readme for installations instructions.
 
 <<<<instructions to come>>>
 
-7) Install other iCUb code
+7) Install other iCub code
 
 There are many projects around with code that can be used for iCub.
 Here a list:
