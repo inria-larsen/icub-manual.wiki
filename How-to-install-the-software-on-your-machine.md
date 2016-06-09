@@ -284,7 +284,7 @@ motorControlImpedance => compliant control
 These are the basics for starting to control the robot (simulated or real).
 
 
-## 6) Install Gazebo simulator 
+## 6) Install Gazebo simulator (Gazebo + gazebo_yarp_plugins + icub-gazebo)
 
 The default simulator coming with icub-main, iCub_SIM, is based on ODE. It is very practical if you want to test some robot movements (e.g., hand gestures, gaze) and also the camera view from the robot eyes. However, if you are interested in whole-body movements, leg movements, forces etc, then you need a better simulator, like Gazebo.
 
@@ -292,8 +292,38 @@ The installation tutorials for Gazebo are in its official page: http://gazebosim
 The installation notes for Ubuntu are here: http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
 Quick instructions:
 ```
-
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install gazebo7
+sudo apt-get install libgazebo7-dev
 ```
+
+To test if gazebo is installed, now type:
+```
+gazebo
+```
+
+Now you can proceed with installing the yarp plugin for gazebo. The project is here: https://github.com/robotology/gazebo-yarp-plugins
+To install, follow the instructions on the README page on github.
+Quick instructions:
+```
+git clone https://github.com/robotology/gazebo-yarp-plugins.git
+cd gazebo-yarp-plugins
+mkdir build
+cd build
+ccmake ..
+make install
+```
+
+Note that while doing ccmake you can set the installation folder for the plugin files. We highly recommend an handy place for that, for example /home/icub/software, since you have to add to the environmental variable GAZEBO_PLUGIN_PATH in your bashrc the path containing the library files libgazebo_yarp_controlboard.so etc, that should be in your install folder + /lib :
+```
+export GAZEBO_PLUGIN_PATH=$GAZEBO_PLUGIN_PATH:/home/icub/software/lib
+```
+
+To import iCub in gazebo, now you need to download its simulation files.
+The project is here: https://github.com/robotology/icub-gazebo
+Follow the readme in the github project for the installations instructions.
 
 
 
