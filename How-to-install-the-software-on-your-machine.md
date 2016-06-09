@@ -288,6 +288,16 @@ These are the basics for starting to control the robot (simulated or real).
 
 The default simulator coming with icub-main, iCub_SIM, is based on ODE. It is very practical if you want to test some robot movements (e.g., hand gestures, gaze) and also the camera view from the robot eyes. However, if you are interested in whole-body movements, leg movements, forces etc, then you need a better simulator, like Gazebo.
 
+The installation tutorials for Gazebo are in its official page: http://gazebosim.org/tutorials?cat=install
+The installation notes for Ubuntu are here: http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
+Quick instructions:
+```
+
+```
+
+
+
+
 
 ## 7) Install CODYCO 
 
