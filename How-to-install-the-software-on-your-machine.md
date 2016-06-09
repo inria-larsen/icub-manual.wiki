@@ -77,7 +77,12 @@ We solved it by doing:
 ```
 
 Then make normally.
-At the end, you may need to update some environmental variables in your bashrc.
+At the end, you may need to update some environmental variables in your bashrc and most importantly add Ipopt libs in  LD_LIBRARY_PATH and LD_RUN_PATH.
+
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/icub/software/src/Ipopt/build/lib
+export LD_RUN_PATH=$LD_RUN_PATH:/home/icub/software/src/Ipopt/build/lib
+```
 
 
 ## 3) Install YARP
@@ -116,7 +121,6 @@ If you choose /home/icub/software as installation prefix, once you do make insta
 /home/icub/software/bin => to be added to PATH
 /home/icub/software/lib => to be added to LD_LIBRARY_PATH
 ```
-
 
 ## 4) Install ICUB
 
