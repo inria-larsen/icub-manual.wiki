@@ -1,1 +1,2 @@
-Contributors: Serena Ivaldi <serena.ivaldi@inria.fr>
+This manual is maintained to facilitate the life of our lab members in getting started with our robots. It is not an " official"  guide and it is maintained at our best. If something does not work, please tell us or write an issue. 
+Contributors: Serena Ivaldi 
