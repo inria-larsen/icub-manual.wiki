@@ -108,6 +108,7 @@ ccmake ..
 
 When you configure the cmake, you can choose to specify a specific location for the installation by changing the variable CMAKE_INSTALL_PREFIX.
 You should also set some flags CREATE_GUIS=on to enable the graphical user interfaces (GUI) and CREATE_LIB_MATH=on to enable the mathematical library.
+If you are going to use CODYCO modules please set the flag CREATE_SHARED_LIBRARY=on.
 If you are not sure what other flags do, don't change the default values.
 
 You can now compile:
@@ -359,6 +360,7 @@ yarpmotorgui
 ```
 type the robot name iCubGazeboSim then play!
 
+
 ## 7) Install CODYCO 
 
 If you want to install the Matlab and Simulink interface for iCub, then you need to install also the CODYCO project modules.
@@ -367,7 +369,37 @@ Please follow the github readme for installations instructions.
 
 <<<<instructions to come>>>
 
-7) Install other iCub code
+First check that your system meets all the dependencies (you should have already most of them) :
+```
+sudo apt-get install libeigen3-dev build-essential cmake cmake-curses-gui libboost-system-dev libboost-filesystem-dev libboost-thread-dev libboost-iostreams-dev libtinyxml-dev libace-dev libgtkmm-2.4-dev libglademm-2.4-dev libgsl0-dev libcv-dev libhighgui-dev libcvaux-dev libode-dev liblua5.1-dev lua5.1 git swig
+```
+
+Quick instructions:
+```
+cd /home/icub/software/src
+git clone https://github.com/robotology/codyco-superbuild.git
+cd codyco-superbuild
+mkdir build
+cd build
+ccmake ../
+```
+
+Now setting the cmake flags can be a little tricky. Please refer to the installations instructions (https://github.com/robotology/codyco-superbuild) to have more details. In our case we suggest:
+```
+CMAKE_INSTALL_PREFIX=/home/icub/software => even if for the moment, the superbuild does not support global installation, i.e., there is no make install
+CODYCO_USES_MATLAB=on => necessary if you want to use the Simulink controllers and the WBI
+COYCO_USES_WBI_TOOLBOX=on => useful for the motor friction identification
+CODYCO_USES_WBI_TOOLBOX_CONTROLLERS=on => to download the project containing the codyco controllers in simulink
+```
+Don't worry about the missing folders/projects as the superbuild will download them automatically if not found. Just pay attention that cmake finds the projects that you already installed (yarp, icub-main etc).
+When the cmake is configured, just do 
+```
+make
+```
+without doing make install as for the moment the global install is not supported.
+
+
+## 8) Install other iCub code
 
 There are many projects around with code that can be used for iCub.
 Here a list:
