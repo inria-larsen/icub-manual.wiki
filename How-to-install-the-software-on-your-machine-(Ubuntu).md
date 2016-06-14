@@ -24,16 +24,16 @@ sudo apt-get install wget unzip openssh-server
 sudo apt-get install sphinx-common python-dev python-numpy python-tk
 
 sudo apt-get install libc6 libncurses5-dev
-sudo apt-get install libace-dev 
-sudo apt-get install libgsl0-dev    
+sudo apt-get install libace-dev
+sudo apt-get install libgsl0-dev
 sudo apt-get install libcv-dev libhighgui-dev libcvaux-dev libopencv-dev
-sudo apt-get install libsdl1.2-dev 
-sudo apt-get install gfortran  
-sudo apt-get install libxmu-dev 
-sudo apt-get install libode1 libode-dev 
-sudo apt-get install qtbase5-dev qtdeclarative5-dev qtmultimedia5-dev libqt5svg5  
-sudo apt-get install freeglut3-dev 
-sudo apt-get install libtinyxml-dev 
+sudo apt-get install libsdl1.2-dev
+sudo apt-get install gfortran
+sudo apt-get install libxmu-dev
+sudo apt-get install libode1 libode-dev
+sudo apt-get install qtbase5-dev qtdeclarative5-dev qtmultimedia5-dev libqt5svg5
+sudo apt-get install freeglut3-dev
+sudo apt-get install libtinyxml-dev
 sudo apt-get install libgoocanvasmm-dev
 sudo apt-get install swig
 ```
@@ -46,7 +46,7 @@ export YARP_ROBOT_NAME=iCubNancy01
 
 
 ## 2) IPOPT
-IPOPT is an optimization library used in many icub modules, such as the kinematics and Cartesian modules. 
+IPOPT is an optimization library used in many icub modules, such as the kinematics and Cartesian modules.
 The only option here is to install it manually. From the list of dependencies we know that the recommended version is Ipopt-3.11.7.
 The source files in case you want to try other versions are here: 
 http://www.coin-or.org/download/source/Ipopt/
@@ -72,7 +72,7 @@ To build, do:
 cd Ipopt
 mkdir build
 cd build
-../configure 
+../configure
 make
 make install
 ```
@@ -85,6 +85,7 @@ We solved it by doing:
 ```
 
 Then make normally.
+
 At the end, you may need to update some environmental variables in your bashrc and most importantly add Ipopt libs in  LD_LIBRARY_PATH and LD_RUN_PATH.
 
 ```
@@ -104,7 +105,7 @@ git clone https://github.com/robotology/yarp
 cd yarp
 mkdir build
 cd build
-ccmake .. 
+ccmake ..
 ```
 
 When you configure the cmake, you can choose to specify a specific location for the installation by changing the variable CMAKE_INSTALL_PREFIX.
@@ -124,7 +125,7 @@ We advise to either:
 2. install locally in a folder that you can easily access with your account and not as root: for example, /home/icub/software, and not the default /usr/local.
 This can be done by changing the flag CMAKE_INSTALL_PREFIX when you do ccmake.
 If you keep /usr/local, then you will have to install by doing sudo make install.
-If you change into /home/icub/software (or any path in your home), then you can install with a simple make install (without sudo). 
+If you change into /home/icub/software (or any path in your home), then you can install with a simple make install (without sudo).
 The advantage of having installed binaries is that you can test compiled versions without overwriting a functioning binary (useful for debugging).
 If you choose /home/icub/software as installation prefix, once you do make install you will have the following folders:
 ```
@@ -214,7 +215,7 @@ This will create an executable tutorial_arm.
 To test it, you need to launch yarp and the iCub simulator first.
 
 => on terminal tab 1:
-``` 
+```
 yarpserver
 ```
 => on terminal tab 2:
@@ -222,7 +223,7 @@ yarpserver
 iCub_SIM
 ```
 
-You need to check the name of your robot now. 
+You need to check the name of your robot now.
 => on terminal tab 3:
 ```
 yarp name list
@@ -267,7 +268,7 @@ Now you can launch the tutorial:
 
 => on terminal tab 6:
 ```
-./tutorial_cartesian_interface 
+./tutorial_cartesian_interface
 ```
 
 You should see the iCub arm moving making a circle. Congratulations! Your system is set up and you can start coding.
@@ -364,7 +365,7 @@ yarpmotorgui
 type the robot name iCubGazeboSim then play!
 
 
-## 7) Install CODYCO 
+## 7) Install CODYCO
 
 If you want to install the Matlab and Simulink interface for iCub, then you need to install also the CODYCO project modules.
 The project repository is here: https://github.com/robotology/codyco-superbuild
@@ -395,7 +396,7 @@ COYCO_USES_WBI_TOOLBOX=on => useful for the motor friction identification
 CODYCO_USES_WBI_TOOLBOX_CONTROLLERS=on => to download the project containing the codyco controllers in simulink
 ```
 Don't worry about the missing folders/projects as the superbuild will download them automatically if not found. Just pay attention that cmake finds the projects that you already installed (yarp, icub-main etc).
-When the cmake is configured, just do 
+When the cmake is configured, just do
 ```
 make
 ```
