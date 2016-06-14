@@ -74,6 +74,7 @@ mkdir build
 cd build
 ../configure 
 make
+make install
 ```
 
 If you are having compilation errors due to some missing random generators, this is probably due to a g++ conflict (see this post for more info: https://github.com/JuliaOpt/Ipopt.jl/issues/13).
