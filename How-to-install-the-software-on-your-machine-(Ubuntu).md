@@ -3,7 +3,7 @@ Follow these guidelines for the installation on Ubuntu 14.04
 ## 1) Dependencies
 Prepare the machine by installing the libraries that you need to compile the systems. You can do it either automatically (not advised) or manually (advised).
 
-Automatically:
+### Automatically
 The dependencies for yarp and icub-main can be retrieved automatically by doing apt-get of the debian package icub-common:
 
 ```
@@ -12,8 +12,8 @@ sudo apt-get install icub-common
 
 For further instructions on http://wiki.icub.org/wiki/Linux:Installation_from_sources
 
-Manually:
-The list of dependencies is in the script file used to build icub-common: 
+### Manually
+The list of dependencies is in the script file used to build icub-common:
 https://github.com/robotology/icub-packaging/blob/master/linux/config.sh#L22
 
 We advise you to manually update your dependencies following the list on the script, by using the instructions below:
@@ -200,7 +200,8 @@ cd /home/icub/software/src
 git clone https://github.com/robotology/icub-tutorials
 ```
 
-Try motorControlBasic:
+### motorControlBasic
+We start by trying motorControlBasic:
 ```
 cd motorControlBasic
 mkdir build
@@ -237,6 +238,7 @@ You can now launch tutorial_arm with the correct name of the robot:
 
 The robot should move its right arm. If so, congratulations! You can move the arm sending joint positions. Press CTRL+C to stop moving the arm by closing the thread.
 
+### motorControlAdvanced
 Now let's verify if we can control the Cartesian position of the end-effector.
 We need to try the tutorial named motorControlAdvanced.
 
