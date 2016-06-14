@@ -272,7 +272,7 @@ simCartesianControl
 iKinCartesianSolver --context simCartesianControl --part left_arm
 ```
 
-If you get an error in luanching this module, for example it attempts to open a port with icub and not icubSim, then look for the file cartesianSolver.ini (in my case it is in /home/icub/software/share/iCub/robots/iCubNancy01) and then change the robot name inside into icubSim.
+If you get an error in launching this module, for example it attempts to open a port with icub and not icubSim, then look for the file cartesianSolver.ini (in my case it is in /home/icub/software/share/iCub/robots/iCubNancy01) and then change the robot name inside into icubSim.
 
 Now you can launch the tutorial:
 
