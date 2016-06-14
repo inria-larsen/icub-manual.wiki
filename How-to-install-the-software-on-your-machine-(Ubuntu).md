@@ -299,10 +299,11 @@ motorControlImpedance => compliant control
 These are the basics for starting to control the robot (simulated or real).
 
 
-## 6) Install Gazebo simulator (Gazebo + gazebo_yarp_plugins + icub-gazebo)
+## 6) Install Gazebo simulator for iCub
 
 The default simulator coming with icub-main, iCub_SIM, is based on ODE. It is very practical if you want to test some robot movements (e.g., hand gestures, gaze) and also the camera view from the robot eyes. However, if you are interested in whole-body movements, leg movements, forces etc, then you need a better simulator, like Gazebo.
 
+### a) Gazebo
 > **Note**:  
 >The installation tutorials for Gazebo are in its official page: http://gazebosim.org/tutorials?cat=install  
 >The installation notes for Ubuntu are here: http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
@@ -321,6 +322,7 @@ To test if gazebo is installed, now type:
 gazebo
 ```
 
+### b) gazebo_yarp_plugins
 Now you can proceed with installing the yarp plugin for gazebo. The project is here: https://github.com/robotology/gazebo-yarp-plugins
 To install, follow the instructions on the README page on github.
 Quick instructions:
@@ -338,6 +340,7 @@ Note that while doing ccmake you can set the installation folder for the plugin 
 export GAZEBO_PLUGIN_PATH=$GAZEBO_PLUGIN_PATH:/home/icub/software/lib
 ```
 
+### c) icub-gazebo
 To import iCub in gazebo, now you need to download its simulation files.
 The project is here: https://github.com/robotology/icub-gazebo
 Follow the readme in the github project for the installations instructions.
