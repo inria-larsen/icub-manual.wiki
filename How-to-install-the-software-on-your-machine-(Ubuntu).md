@@ -48,10 +48,10 @@ export YARP_ROBOT_NAME=iCubNancy01
 ## 2) IPOPT
 IPOPT is an optimization library used in many icub modules, such as the kinematics and Cartesian modules.
 The only option here is to install it manually. From the list of dependencies we know that the recommended version is Ipopt-3.11.7.
-The source files in case you want to try other versions are here: 
+In case you want to try other versions, the source files are here:
 http://www.coin-or.org/download/source/Ipopt/
 
-You can follow the instructions for the installation here: http://wiki.icub.org/wiki/Installing_IPOPT
+We summarise the [original instructions](http://wiki.icub.org/wiki/Installing_IPOPT) bellow.
 
 ```
 cd /home/icub/software/src
@@ -60,11 +60,21 @@ unzip Ipopt-3.11.7
 ln -s Ipopt-3.11.7 Ipopt
 ```
 
-Enter the folder Ipopt/ThirdParty and get the updates for ASL, Blas, Lapack, Metis, Mumps.
-To build IPOPT, you need to create the usual /build folder and add it to your bashrc with a dedicated environment variable.
+Enter the folder `Ipopt/ThirdParty` and get the updates for ASL, Blas, Lapack, Metis, Mumps:
 
 ```
-export IPOPT_DIR = /home/icub/software/src/Ipopt/build 
+cd Blas
+./get.Blas
+cd ../ASL
+./get/ASL
+```
+
+and so on for all folders in `ThirdParty`.
+
+To build IPOPT, you need to create the usual `/build` folder and add it to your `bashrc` with a dedicated environment variable.
+
+```
+export IPOPT_DIR = /home/icub/software/src/Ipopt/build
 ```
 
 To build, do:
