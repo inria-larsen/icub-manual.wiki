@@ -66,7 +66,7 @@ Enter the folder `Ipopt/ThirdParty` and get the updates for ASL, Blas, Lapack, M
 cd Blas
 ./get.Blas
 cd ../ASL
-./get/ASL
+./get.ASL
 ```
 
 and so on for all folders in `ThirdParty`.
@@ -377,7 +377,7 @@ Then select one of the iCubs in the model list. For example, iCub with hands. Yo
 ```
 yarpmotorgui
 ```
-type the robot name iCubGazeboSim then play!
+type the robot name icubGazeboSim then play!
 
 
 ## 7) Install CODYCO
