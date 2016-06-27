@@ -442,16 +442,34 @@ Open Matlab. Open or create the file "startup.m" (you can check if it already ex
   addpath(genpath('/home/icub/software/src/codyco-superbuild/build/install/share/WB-Toolbox'))
 ```
 
-You can test your code by following this link :
-terminal 1:
+You can test your code by following this [link](https://github.com/robotology-playground/WBI-Toolbox-controllers/tree/master/controllers/torqueBalancing) or the following lines.
+First, in your icub bashrc put the robot name to icubGazeboSim since we will test on it. Then:
+Terminal 1:
 ```
 yarpserver
 ```
-terminal 2:
+Terminal 2: (Add the icub with arm in gazebo)
 ```
 gazebo -slibgazebo_yarp_clock.so
 ```
+
+Terminal 3: (click on the home all button)
 ```
+yarpmotorgui --from homePoseBalancingLegsZero.ini
+```
+Terminal 4:
+```
+wholeBodyDynamicsTree --autoconnect --robot icubGazeboSim
+```
+Terminal 5: 
+```
+./twoFeetStandingIdleAndCalib.sh 
+```
+Terminal 6:
+```
+matlab
+```
+Then, in Matlab, launch torqueBalancing.mdl (or torqueBalancing2012b.mdl if you are in matlab 2012). If you see iCub doing yoga, congratulation! If not, contact misaki43.
 
 ## 8) Install other iCub code
 
