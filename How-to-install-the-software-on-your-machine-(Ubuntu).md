@@ -417,6 +417,41 @@ make
 ```
 without doing make install as for the moment the global install is not supported.
 
+You also have to add the path of this project in some variables. In your icub_bash add:
+```
+# CODYCO
+#----------------------------------------
+export CODYCO_SUPERBUILD_ROOT=/home/icub/software/src/codyco-superbuild
+export CODYCO_SUPERBUILD_DIR=/home/icub/software/src/codyco-superbuild/build
+
+# Modify YARP_DATA_DIRS with:
+export YARP_DATA_DIRS=$YARP_DATA_DIRS:$CODYCO_SUPERBUILD_ROOT/build/install/share/codyco
+
+# Modify your paths with: (explanation: it is not in software/bin since you don't do the make install)
+export PATH=$PATH:$CODYCO_SUPERBUILD_ROOT/build/install/bin 
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CODYCO_SUPERBUILD_ROOT/build/install/lib/
+```
+Apparently, after having update the path configuration (source ~/.bashrc), you have to write to configure library the command:
+```
+ sudo ldconfig
+```
+Finally, you have to configure paths in Matlab:
+Open Matlab. Open or create the file "startup.m" (you can check if it already exists with the command "locate startup.m"). In this file, add the following lines.
+```
+  addpath(genpath('/home/icub/software/src/codyco-superbuild/build/install/mex'))
+  addpath(genpath('/home/icub/software/src/codyco-superbuild/build/install/share/WB-Toolbox'))
+```
+
+You can test your code by following this link :
+terminal 1:
+```
+yarpserver
+```
+terminal 2:
+```
+gazebo -slibgazebo_yarp_clock.so
+```
+```
 
 ## 8) Install other iCub code
 
