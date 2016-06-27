@@ -448,12 +448,12 @@ Terminal 1:
 ```
 yarpserver
 ```
-Terminal 2: (Add the icub with arm in gazebo)
+Terminal 2: (Add the icub WITHOUT hands in gazebo, because with hands it fall during the trial)
 ```
 gazebo -slibgazebo_yarp_clock.so
 ```
 
-Terminal 3: (click on the home all button)
+Terminal 3: (click on the home all button. I think it is normal if there is the warning "no head_zeros" since with the choosed .ini file we don't care how is initialize the head.)
 ```
 yarpmotorgui --from homePoseBalancingLegsZero.ini
 ```
@@ -469,7 +469,7 @@ Terminal 6:
 ```
 matlab
 ```
-Then, in Matlab, launch torqueBalancing.mdl (or torqueBalancing2012b.mdl if you are in matlab 2012). If you see iCub doing yoga, congratulation! If not, contact misaki43.
+Then, in Matlab, launch torqueBalancing.mdl (or torqueBalancing2012b.mdl if you are in matlab 2012). If you see iCub doing yoga, congratulation! If not, contact misaki43. Precision: I prefer do "open in torqueBalancing.mdl and then to click on the run button to see how the program run).
 
 ## 8) Install other iCub code
 
