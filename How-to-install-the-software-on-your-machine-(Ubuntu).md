@@ -469,7 +469,9 @@ Terminal 6:
 ```
 matlab
 ```
-Then, in Matlab, launch torqueBalancing.mdl (or torqueBalancing2012b.mdl if you are in matlab 2012). If you see iCub doing yoga, congratulation! If not, contact misaki43. Precision: I prefer do "open in torqueBalancing.mdl and then to click on the run button to see how the program run).
+Then, in Matlab, launch torqueBalancing.mdl (or torqueBalancing2012b.mdl if you are in matlab 2012) in /home/icub/software/src/codyco-superbuild/main/WBIToolboxControllers/controllers/torqueBalancing. If you see iCub doing yoga, congratulation! If not, contact misaki43. 
+Remark 1: I prefer open the simulink program torqueBalancing.mdl and to click on the run button in Simulink to see how the program run).
+Remark 2: If I launch the program to the end, the robot finishes to fall. 
 
 ## 8) Install other iCub code
 
