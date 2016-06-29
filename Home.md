@@ -1,1 +1,11 @@
 Welcome to the icub-manual wiki!
+
+### Installation
+
+[Installation on Ubuntu 14](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu))
+
+### Start using the robot
+
+[How to start the robot](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
+[Starting applications from the console (gyarpmanager, etc)](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-from-the-console-via-gyarpmanager)
+[How to shut down the robot](https://github.com/inria-larsen/icub-manual/wiki/How-to-shutdown-the-robot)
