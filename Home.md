@@ -10,6 +10,10 @@ Welcome to the icub-manual wiki!
 * [Starting applications from the console (gyarpmanager, etc)](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-from-the-console-via-gyarpmanager)
 * [How to shut down the robot](https://github.com/inria-larsen/icub-manual/wiki/How-to-shutdown-the-robot)
 
+### Things to know
+
+* [Kinematics, dynamics, URDF](https://github.com/inria-larsen/icub-manual/wiki/Kinematics,-dynamics,-URDF)
+
 ### The robot with the new forearm
 
 * [How to remove and put back the forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-remove-the-forearm-and-put-it-back)
