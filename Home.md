@@ -12,6 +12,6 @@ Welcome to the icub-manual wiki!
 
 ### The robot with the new forearm
 
-* [How to remove and put back the forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
-* [How to 3d-print the new forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
-* [How to mount the new forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
+* [How to remove and put back the forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-remove-the-forearm-and-put-it-back)
+* [How to 3d-print the new forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-3d-print-the-new-forearm-of-the-robot)
+* [How to mount the new forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-put-the-new-forearm-on-the-iCub)
