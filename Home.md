@@ -9,3 +9,9 @@ Welcome to the icub-manual wiki!
 * [How to start the robot](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
 * [Starting applications from the console (gyarpmanager, etc)](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-from-the-console-via-gyarpmanager)
 * [How to shut down the robot](https://github.com/inria-larsen/icub-manual/wiki/How-to-shutdown-the-robot)
+
+### The robot with the new forearm
+
+* [How to remove and put back the forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
+* [How to 3d-print the new forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
+* [How to mount the new forearm](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
