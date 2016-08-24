@@ -9,6 +9,7 @@ Welcome to the icub-manual wiki!
 * [How to start the robot](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-the-robot)
 * [Starting applications from the console (gyarpmanager, etc)](https://github.com/inria-larsen/icub-manual/wiki/How-to-start-from-the-console-via-gyarpmanager)
 * [How to shut down the robot](https://github.com/inria-larsen/icub-manual/wiki/How-to-shutdown-the-robot)
+* Checklist for startup and shutdown [[ODT](Checklist-startup-stop.odt)][[PDF](Checklist-startup-stop.pdf)]
 
 ### Things to know
 
