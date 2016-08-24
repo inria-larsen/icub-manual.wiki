@@ -98,7 +98,7 @@ In order to test this setup it might be a good idea to try tutorial_cartesian_in
 
 Now build the sample from https://github.com/inria-larsen/geomagic_touch:
 ```
-git clone git@https://github.com/inria-larsen/geomagic_touch.git
+git clone https://github.com/inria-larsen/geomagic_touch.git
 cd geomagic_touch/test_geomagic_yarp
 mkdir build
 cd build
@@ -128,7 +128,7 @@ If the left hand is moving happily in circles then all should be ok.
 
 Now build the sample from https://github.com/inria-larsen/geomagic_touch:
 ```
-git clone git@https://github.com/inria-larsen/geomagic_touch.git
+git clone https://github.com/inria-larsen/geomagic_touch.git
 cd geomagic_touch/test_geomagic_yarp
 mkdir build
 cd build
