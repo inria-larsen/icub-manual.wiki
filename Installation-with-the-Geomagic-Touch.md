@@ -88,7 +88,7 @@ A couple of ports are created, you can see the device state (a vector of size 8:
 
 First launch:
 ```
-yarpserver
+yarpserver # do the Setup and calibration of the geomagic too
 yarprobotinterface --context geomagic --config geomagic.xml
 iCub_SIM
 simCartesianControl --robot icubSim
@@ -96,9 +96,9 @@ iKinCartesianSolver --part left_arm
 ```
 In order to test this setup it might be a good idea to try tutorial_cartesian_interface from motorControlAdvanced in icub-tutorials. If the left hand is moving happily in circles then all should be ok.
 
-Now build the sample from larsen-robots/geomagic_touch:
+Now build the sample from https://github.com/inria-larsen/geomagic_touch:
 ```
-git clone git@git.loria.fr:larsen-robots/geomagic_touch.git
+git clone git@https://github.com/inria-larsen/geomagic_touch.git
 cd geomagic_touch/test_geomagic_yarp
 mkdir build
 cd build
@@ -110,12 +110,10 @@ If all is well the left arm in the simulator should follow the haptic device (a 
 
 ## with gazebo
 
-**WARNING gazebo is sometimes not cooperative, crashes, and exhibits various surprising behaviors.**
-
 First launch:
 ```
-yarpserver
-yarprobotinterface --context geomagic --config geomagic.xml
+yarpserver # do the Setup and calibration of the geomagic too
+yarprobotinterface --context geomagic --config geomagic.xml 
 gazebo # the insert an icub in the scene
 simCartesianControl --robot icubGazeboSim
 iKinCartesianSolver --robot icubGazeboSim --part left_arm
@@ -123,14 +121,14 @@ iKinCartesianSolver --robot icubGazeboSim --part left_arm
 The cartesian controller is using a bunch of ini files (see share/iCub/contexts/simCartesianControl/ ) that are meant to be used with iCub_SIM, not gazebo. You may have to change:
 * the robot name to ```icubGazeboSim```
 * ```PositionControl``` to ```on``` instead of ```off``` 
-in simCartesianLeftArm.ini and simCartesianRightArm.ini
+in simCartesianLeftArm.ini and simCartesianRightArm.ini (and put this copy files into the directory from where you launch simCart/iKinCart).
 
-In order to test this setup it might be a good idea to try tutorial_cartesian_interface from motorControlAdvanced in icub-tutorials. **Change the robot name to icubGazeboSim in the code prior to building and running the sample !**
+In order to test this setup it might be a good idea to try tutorial_cartesian_interface from motorControlAdvanced in icub-tutorials. **Don't forget to use --robot icubGazeboSim**
 If the left hand is moving happily in circles then all should be ok.
 
-Now build the sample from larsen-robots/geomagic_touch:
+Now build the sample from https://github.com/inria-larsen/geomagic_touch:
 ```
-git clone git@git.loria.fr:larsen-robots/geomagic_touch.git
+git clone git@https://github.com/inria-larsen/geomagic_touch.git
 cd geomagic_touch/test_geomagic_yarp
 mkdir build
 cd build
