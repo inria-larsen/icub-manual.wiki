@@ -69,6 +69,17 @@ As specified in the README, you have to "pair" the device using /opt/geomagic_to
 Run
 ```
  yarpserver
+```
+Then, launch the script geomagic.sh and run
+``` 
+/opt/geomagic_touch_device_driver/Geomagic_Touch_Setup
+```
+Normally, if your computer is well connected to the geomagic touch, the device model is Geomagic Touch, then click on "pairing" and click on the geomagic button on its back. Now run
+```
+/opt/geomagic_touch_device_driver/Geomagic_Touch_Diagnostic
+```
+Click on the right arrow until the calibration is done. Finally launch:
+```
  yarprobotinterface --context geomagic --config geomagic.xml
 ```
 A couple of ports are created, you can see the device state (a vector of size 8: position, orientation, button1, button2) by reading state:o.
