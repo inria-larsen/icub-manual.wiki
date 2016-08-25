@@ -1,7 +1,7 @@
 This the kinematic diagram of `iCubNancy01` with respect of the URDF file and the naming convention for iCub. The squares are links and the circles are joints.
 
 
-![icub_kne_graph](https://github.com/UChervet/my-code/blob/master/resources/icub_kinematic_graph.png)
+![icub_kne_graph](https://github.com/inria-larsen/icub-manual/blob/master/resources/icub_kinematic_diagram.png)
 
 The image file is available here : [png file](https://github.com/inria-larsen/icub-manual/blob/master/resources/icub_kinematic_diagram.png)
 
