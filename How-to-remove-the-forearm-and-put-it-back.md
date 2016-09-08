@@ -50,7 +50,7 @@ Mechanically speaking, the forearm is only linked by 3 screws. They are
 located on the elbow, and you can remove them easily if you bend the
 arm.
 
-![[étiquette1] Disassembled forearm](figures/forearm_skin.jpg)
+![[étiquette1] Disassembled forearm](images/forearm_skin.jpg)
 
 Optional : How to remove the forearm rigid cover
 ================================================
@@ -63,4 +63,4 @@ Optional : How to remove the forearm rigid cover
 
 -   Disconnect the N7 wire to remove totally the cover.
 
-![[étiquette2] Disassembled forearm without the skin](figures/forearm.jpg)
+![[étiquette2] Disassembled forearm without the skin](images/forearm.jpg)
