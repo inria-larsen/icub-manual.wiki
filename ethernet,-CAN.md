@@ -10,11 +10,12 @@ Both EthLoader and CANLoader are installed with icub-main, they are in the "tool
 
 # CAN 
 
-1. Net 0 -> HEAD 
+** Net 0 -> HEAD 
 * 1 BLL board: neck j0, j1
 * 2 MC4 boards (4DC): neck j2, j3, j4, j5
 * To access, use canLoader -> Net 0 -> cfw2can
-2. Net 9 -> SKIN TORSO
+
+** Net 9 -> SKIN TORSO
 * skin.hex
 * To access, use canLoader -> Net 9 -> cfw2can
 
