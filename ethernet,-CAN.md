@@ -39,41 +39,41 @@ Firmware information (official docs): http://wiki.icub.org/wiki/Firmware#ETH_rob
 ## IP of the BOARDS with CAN details
 
 IP=10.0.1.1 ---- left arm + FT sensor
-* CAN1 
-FOC (1BO) left arm: j0, j1
-FOC (1B1) left arm: j2, j3
-* CAN2: strain.hex
+* CAN 1: 
+FOC (1BO) 2foc.hex (left arm: j0, j1)
+FOC (1B1) 2foc.hex (left arm: j2, j3)
+* CAN 2: strain.hex
 
 IP=10.0.1.2 ---- left forearm + skin
 * CAN 1: 3x MC4 (left arm j4-j7)
 * CAN 2: skin.hex (left arm skin)
 
 IP=10.0.1.3 ---- right arm + FT sensor
-* CAN 1: 4x FOC (right arm)
+* CAN 1: 4x FOC 2foc.hex (right arm)
 * CAN 2: FTS
 
 IP=10.0.1.4 ---- right forearm + skin
-* CAN 1: (right forearm)
+* CAN 1: 3x MC4 (right forearm)
 * CAN 2: skin
 
 IP=10.0.1.5 ---- torso
-* CAN 1: 4x FOC (torso j0-j2)
+* CAN 1: 4x FOC 2foc.hex (torso j0-j2)
 * CAN 2: NOTHING
 
 IP=10.0.1.6 ---- left leg + FT sensor leg
-* CAN 1: 4x FOC (left leg j0-j3)
+* CAN 1: 4x FOC 2foc.hex (left leg j0-j3) 
 * CAN 2: FTS
 
 IP=10.0.1.7 ---- left ankle + FT sensor foot
-* CAN 1: 2FOC left leg j4-j5
+* CAN 1: 2x FOC 2foc.hex (left leg j4-j5)
 * CAN 2: FTS
 
 IP=10.0.1.8 ---- right leg + FT sensor leg
-* CAN 1: 4x FOC, right leg j0-j3
+* CAN 1: 4x FOC (right leg j0-j3)
 * CAN 2: 1x strain.hex 
 
 IP=10.0.1.9 ---- right leg + FT sensor foot
-* CAN 1: 2x FOC, right leg j4-j5
+* CAN 1: 2x FOC (right leg j4-j5)
 * CAN 2: 1x strain.hex
 
 IP=10.0.1.10 ---- skin left leg
