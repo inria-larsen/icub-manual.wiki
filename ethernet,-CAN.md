@@ -1,4 +1,25 @@
-## IP of the BOARDS
+# General configuration 
+
+The robot body is controlled by Ethernet cards (11 boards for 11 IP addresses).
+Accessing the cards can be done with the **EthLoader**.
+
+The head of the robot and the skin of the torso are the only two items on a CAN bus.
+Accessing the cards can be done with the **CANLoader**.
+
+Both EthLoader and CANLoader are installed with icub-main, they are in the "tools" (https://github.com/robotology/icub-main/tree/master/src/tools).
+
+# CAN 
+
+1. Net 0 -> HEAD 
+* 1 BLL board: neck j0, j1
+* 2 MC4 boards (4DC): neck j2, j3, j4, j5
+* To access, use canLoader -> Net 0 -> cfw2can
+2. Net 9 -> SKIN TORSO
+* skin.hex
+* To access, use canLoader -> Net 9 -> cfw2can
+
+# Ethernet 
+## IP of the BOARDS of the BODY
 
 1. IP=10.0.1.1 ---- left arm + FT sensor
 2. IP=10.0.1.2 ---- left forearm + skin
