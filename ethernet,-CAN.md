@@ -39,9 +39,7 @@ Firmware information (official docs): http://wiki.icub.org/wiki/Firmware#ETH_rob
 ## IP of the BOARDS with CAN details
 
 IP=10.0.1.1 ---- left arm + FT sensor
-* CAN 1: 
-FOC (1BO) 2foc.hex (left arm: j0, j1)
-FOC (1B1) 2foc.hex (left arm: j2, j3)
+* CAN 1: 2x FOC => FOC (1BO) 2foc.hex (left arm: j0, j1) + FOC (1B1) 2foc.hex (left arm: j2, j3)
 * CAN 2: strain.hex
 
 IP=10.0.1.2 ---- left forearm + skin
