@@ -384,9 +384,7 @@ type the robot name icubGazeboSim then play!
 
 If you want to install the Matlab and Simulink interface for iCub, then you need to install also the CODYCO project modules.
 The project repository is here: https://github.com/robotology/codyco-superbuild
-Please follow the github readme for installations instructions.
-
-<<<<instructions to come>>>
+You can follow the github readme for installations instructions, but we suggest you to follow these following instructions.
 
 First check that your system meets all the dependencies (you should have already most of them) :
 ```
@@ -436,7 +434,9 @@ Apparently, after having update the path configuration (source ~/.bashrc), you h
  sudo ldconfig
 ```
 Finally, you have to configure paths in Matlab:
-Open Matlab. Open or create the file "startup.m" (you can check if it already exists with the command "locate startup.m"). In this file, add the following lines.
+Open Matlab. Open or create the file "startup.m" (you can check if it already exists with the command "locate startup.m"). This file has to be in the "matlabroot/toolbox/local" ([more information here](http://fr.mathworks.com/help/matlab/matlab_env/startup-options.html#brlkmbe-1))
+
+ In this file, add the following lines.
 ```
   addpath(genpath('/home/icub/software/src/codyco-superbuild/build/install/mex'))
   addpath(genpath('/home/icub/software/src/codyco-superbuild/build/install/share/WB-Toolbox'))
