@@ -115,6 +115,7 @@ First launch:
 yarpserver # do the Setup and calibration of the geomagic too
 yarprobotinterface --context geomagic --config geomagic.xml 
 gazebo # the insert an icub in the scene
+wholeBodyDynamicsTree --autoconnect --robot icubGazeboSim   #see edit message
 simCartesianControl --robot icubGazeboSim
 iKinCartesianSolver --robot icubGazeboSim --part left_arm
 ```
