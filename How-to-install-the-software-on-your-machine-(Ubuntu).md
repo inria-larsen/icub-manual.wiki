@@ -1,5 +1,22 @@
 Follow these guidelines for the installation on Ubuntu 14.04
 
+## 0) environment variables and bashrc file
+
+During the installation, you will need to add many environment variables, typically in a bashrc file.
+You will end up with a lot of exports and new environment variables.
+We strongly suggest you to write them in a separate file, called by bashrc, that you can call for example bashrc_icub, to avoid messing up with the original bashrc.
+This allows novice users to debug more easily.
+
+Create a file bashrc_icub in /home/icub/software.
+Then add these lines into bashrc, at the beginning of the file before the "running interactively" comment:
+
+```
+# iCub software
+  if [ -f /home/icub/software/bashrc_icub ]; then
+      . /home/icub/software/bashrc_icub
+  fi
+```
+
 ## 1) Dependencies
 Prepare the machine by installing the libraries that you need to compile the systems. You can do it either automatically (not advised) or manually (advised).
 
