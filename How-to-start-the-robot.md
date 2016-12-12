@@ -9,13 +9,13 @@ alt="Starting iCub" width="480" height="360" border="10" /></a>
 
 
 # Some preliminary notes
-- We can keep the PC104 open all the day.  
+- When the robot is started, we can keep the PC104 powered all day - if you leave, just to be sure, press the red button. 
 - You have to be at least two persons to launch the robot with one of you near the robot to catch it if it falls.  
 TODO: Give a picture with the location to maintain the robot.
-- You can connect up your laptop to the server by taking an Ethernet cable plugged on the iCub Network and by using the command "yarp namespace /iCubNancy01". When the server from the _ICUB01_ computer is launched, you can join it with the command line: `yarp detect --write`. If it does not work, you have to use the command line `yarp conf 10.0.0.1 10.000`. Now if you use the command `yarp namelist` you should see the server.  
-- The left leg of the robot seems to be badly parametrized (this limb often shake). You might need to stop the PID controller that seems to provoke this problem. To do that, use the yarpmotorgui, go to the left-leg tab and click the IDLE button.
-- At any step, if there is some errors (motor or communication problems with the robot), you have to write them down in the notebook near to the _ICUB01_ computer. Don't forget the date and put a little description of what happened. The best should be to put an issue in the Github with the details of the problem, to have a clean utilization of our robot.  
-- To avoid mistakes, the terminal background of the robot's head computer is white (otherwise, they are black).
+- You can connect up your laptop to the server by taking an Ethernet cable plugged on the iCub Network and by using the command "yarp namespace /iCubNancy01". When the server from the _ICUB01_ computer is launched, you can join it with the command line: `yarp detect --write`. If it does not work, you have to use the command line `yarp conf 10.0.0.1 10000`. Now if you use the command `yarp namelist` you should see the server.  
+- The left leg of the robot seems to be have some issues with the PID values (it often shakes). You might need to stop the PID controller that seems to provoke this problem. To do that, use the yarpmotorgui, go to the left-leg tab and click the IDLE button.
+- At any step, if there is some errors (motor or communication problems with the robot), you have to write them down in the notebook near to the _ICUB01_ computer. Don't forget the date and put a little description of what happened. The best should be to put an issue in Github / icub-support (https://github.com/robotology/icub-support)  with the details of the problem, to fix the errors of our robot.  
+- To avoid mistakes, the terminal background of the robot's head computer is white (otherwise, it is black on the local computer).
 
 # How to launch the robot
 1. **Turn on the two power supplies** of the robot and wait a little bit until they stabilize (power supplies information [here](http://wiki.icub.org/wiki/Power_supply)).
@@ -30,7 +30,7 @@ TODO: Give a picture with the location to maintain the robot.
 
   ```
   cd software/src/icub-scripts  
-  sh iucb_launchApplicationGUIS.sh
+  sh icub_launchApplicationGUIS.sh
   ```
   This script will launch some functionalities. It uses clusterConfig.xml which will connect up all computers (PC104, ICUBSRV and ICUB01) to the server. The clusterManager and the yarpmodule manager are also launched.  
 8. **On the clusterManager**, check the server (click the check button). Then, if the check-box is not checked, **click the run button**. Check the server again, the connexion should be successful (check-box checked). Then, the yarpserver exists. Then **click on the "run selected" button** to connect other machines and check them to verify the connection. That's all for the manager.  
