@@ -91,7 +91,7 @@ and so on for all folders in `ThirdParty`.
 To build IPOPT, you need to create the usual `/build` folder and add it to your `bashrc` with a dedicated environment variable.
 
 ```
-export IPOPT_DIR = /home/icub/software/src/Ipopt/build
+export IPOPT_DIR=/home/icub/software/src/Ipopt/build
 ```
 
 To build, do:
