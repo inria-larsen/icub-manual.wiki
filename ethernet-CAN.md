@@ -1,4 +1,4 @@
-# General configuration 
+# General configuration
 
 The robot body is controlled by Ethernet cards (11 boards for 11 IP addresses).
 Accessing the cards can be done with the **EthLoader**.
@@ -6,13 +6,13 @@ Accessing the cards can be done with the **EthLoader**.
 The head of the robot and the skin of the torso are the only two items on a CAN bus.
 Accessing the cards can be done with the **CANLoader**.
 
-Both EthLoader and CANLoader are installed with icub-main, they are in the "tools" (https://github.com/robotology/icub-main/tree/master/src/tools).
+Both EthLoader and CANLoader are installed with icub-main, they are in the "tools" folder of the source code (https://github.com/robotology/icub-main/tree/master/src/tools).
 
 Firmware information (official docs): http://wiki.icub.org/wiki/Firmware#ETH_robots
 
-# CAN 
+# CAN
 
-** Net 0 -> HEAD 
+** Net 0 -> HEAD
 * 1 BLL board: neck j0, j1
 * 1 MC4 boards (4DC): neck j2, j3, j4, j5
 * To access, use canLoader -> Net 0 -> cfw2can
@@ -21,7 +21,7 @@ Firmware information (official docs): http://wiki.icub.org/wiki/Firmware#ETH_rob
 * skin.hex
 * To access, use canLoader -> Net 9 -> cfw2can
 
-# Ethernet 
+# Ethernet
 ## IP of the BOARDS of the BODY
 
 1. IP=10.0.1.1 ---- left arm + FT sensor
@@ -59,7 +59,7 @@ IP=10.0.1.5 ---- torso
 * CAN 2: NOTHING
 
 IP=10.0.1.6 ---- left leg + FT sensor leg
-* CAN 1: 4x FOC 2foc.hex (left leg j0-j3) 
+* CAN 1: 4x FOC 2foc.hex (left leg j0-j3)
 * CAN 2: FTS
 
 IP=10.0.1.7 ---- left ankle + FT sensor foot
@@ -68,7 +68,7 @@ IP=10.0.1.7 ---- left ankle + FT sensor foot
 
 IP=10.0.1.8 ---- right leg + FT sensor leg
 * CAN 1: 4x FOC (right leg j0-j3)
-* CAN 2: 1x strain.hex 
+* CAN 2: 1x strain.hex
 
 IP=10.0.1.9 ---- right leg + FT sensor foot
 * CAN 1: 2x FOC (right leg j4-j5)
