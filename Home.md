@@ -13,8 +13,8 @@ Welcome to the icub-manual wiki!
 
 ### Things to know
 
-* [Kinematics, dynamics, URDF](https://github.com/inria-larsen/icub-manual/wiki/Kinematics,-dynamics,-URDF)
-* [electronics: ethernet and CAN addresses](https://github.com/inria-larsen/icub-manual/wiki/ethernet,-CAN)
+* [Kinematics, dynamics, URDF](https://github.com/inria-larsen/icub-manual/wiki/Kinematics-dynamics-URDF)
+* [electronics: ethernet and CAN addresses](https://github.com/inria-larsen/icub-manual/wiki/ethernet-CAN)
 
 ### The robot with the new forearm
 
