@@ -24,7 +24,7 @@
 ## Hardware
 
 * Power supply
-* ethernet using provided usb-to-erthernet device
+* ethernet using provided usb-to-ethernet device
 
 There is no on/off button, unplug if necessary... :-(
 
@@ -36,11 +36,15 @@ Instructions for a standard ubuntu 14.04:
 * create a new connection (look for the network manager icon then ```edit connections...```, then ```add``` a new one)
 * choose and create an ```Ethernet``` connection
 * choose a meaningful name for the connection if needed
-* in the Ethernet tab: choose the device MAC adress (most probably the one associated with eth1 on a standard laptop)
+* in the Ethernet tab: choose the device MAC address (most probably the one associated with eth1 on a standard laptop)
 * in the IPv4 Settings tab, choose the ```Link-Local Only``` method
 * save
 
 Plug the device. The connection may take a few seconds to be active.
+
+Important information about our haptic device:
+Device serial number: 15089002443
+
 
 ## Software
 linux drivers and development tools are available at http://dsc.sensable.com/index.asp (if this link does not work anymore try http://developer.geomagic.com or google "openhaptics". This is a forum, one must be logged in to see the content.
@@ -78,7 +82,10 @@ Normally, if your computer is well connected to the geomagic touch, the device m
 ```
 /opt/geomagic_touch_device_driver/Geomagic_Touch_Diagnostic
 ```
-Click on the right arrow until the calibration is done. Finally launch:
+Click on the right arrow until the calibration is done. 
+If there are problems, for example network errors, go back to the Setup, create a new device of type "geomagic touch", with a new name (for example "geo") and redo the scan and pairing. You should then run the diagnostic again and check that it is done with this new device with the new name you chose.
+The calibration setup will make you test the geomagic (kinematics, force feedback, etc).
+Finally launch:
 ```
  yarprobotinterface --context geomagic --config geomagic.xml
 ```
