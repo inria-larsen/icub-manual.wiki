@@ -2,7 +2,8 @@ Welcome to the icub-manual wiki!
 
 ### Installation
 
-* [Installation on Ubuntu 14](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu))
+* [Installation on Ubuntu 16](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu-16))
+* [Installation on Ubuntu 14](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu-14))
 
 ### Start using the robot
 

@@ -1,4 +1,4 @@
-Follow these guidelines for the installation on Ubuntu 14.04
+Follow these guidelines for the installation on Ubuntu 16.04
 
 ## 0) environment variables and bashrc file
 
@@ -7,13 +7,13 @@ You will end up with a lot of exports and new environment variables.
 We strongly suggest you to write them in a separate file, called by bashrc, that you can call for example bashrc_icub, to avoid messing up with the original bashrc.
 This allows novice users to debug more easily.
 
-Create a file bashrc_icub in /home/icub/software.
+Create a file **bashrc_icub** in **/home/$USER/icub/software**.
 Then add these lines into bashrc, at the beginning of the file before the "running interactively" comment:
 
 ```
 # iCub software
-  if [ -f /home/icub/software/bashrc_icub ]; then
-      . /home/icub/software/bashrc_icub
+  if [ -f /home/$USER/icub/software/bashrc_icub ]; then
+      . /home/$USER/icub/software/bashrc_icub
   fi
 ```
 
@@ -47,12 +47,13 @@ sudo apt-get install libcv-dev libhighgui-dev libcvaux-dev libopencv-dev
 sudo apt-get install libsdl1.2-dev
 sudo apt-get install gfortran
 sudo apt-get install libxmu-dev
-sudo apt-get install libode1 libode-dev
+sudo apt-get install libode4 libode-dev
 sudo apt-get install qtbase5-dev qtdeclarative5-dev qtmultimedia5-dev libqt5svg5
 sudo apt-get install freeglut3-dev
 sudo apt-get install libtinyxml-dev
-sudo apt-get install libgoocanvasmm-dev
+sudo apt-get install libgoocanvasmm-2.0-dev
 sudo apt-get install swig
+sudo apt-get install libeigen3-dev
 ```
 
 At some point YARP and iCub asks for the name of the robot. This is a variable that is used to identify in priority the configuration files of your robot. Our robot is iCubNancy01.
@@ -80,18 +81,24 @@ ln -s Ipopt-3.11.7 Ipopt
 Enter the folder `Ipopt/ThirdParty` and get the updates for ASL, Blas, Lapack, Metis, Mumps:
 
 ```
-cd Blas
-./get.Blas
-cd ../ASL
+cd ASL
 ./get.ASL
+cd ../Blas
+./get.Blas
+cd ../Lapack
+./get.Lapack
+cd ../Metis
+./get.Metis
+cd ../Mumps
+./get.Mumps
 ```
 
-and so on for all folders in `ThirdParty`.
+for all folders in `ThirdParty` (expect HSL, HSLold).
 
 To build IPOPT, you need to create the usual `/build` folder and add it to your `bashrc` with a dedicated environment variable.
 
 ```
-export IPOPT_DIR=/home/icub/software/src/Ipopt/build
+export IPOPT_DIR=/home/$USER/icub/software/src/Ipopt/build
 ```
 
 To build, do:
@@ -116,8 +123,8 @@ Then make normally.
 At the end, you may need to update some environmental variables in your bashrc and most importantly add Ipopt libs in  LD_LIBRARY_PATH and LD_RUN_PATH.
 
 ```
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/icub/software/src/Ipopt/build/lib
-export LD_RUN_PATH=$LD_RUN_PATH:/home/icub/software/src/Ipopt/build/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/$USER/icub/software/src/Ipopt/build/lib
+export LD_RUN_PATH=$LD_RUN_PATH:/home/$USER/icub/software/src/Ipopt/build/lib
 ```
 
 
@@ -135,10 +142,20 @@ cd build
 ccmake ..
 ```
 
-When you configure the cmake, you can choose to specify a specific location for the installation by changing the variable CMAKE_INSTALL_PREFIX.
-You should also set some flags CREATE_GUIS=on to enable the graphical user interfaces (GUI) and CREATE_LIB_MATH=on to enable the mathematical library.
-If you are going to use CODYCO modules please set the flag CREATE_SHARED_LIBRARY=on.
+When you configure the cmake, you can choose to specify a specific location for the installation by changing the variable CMAKE_INSTALL_PREFIX (see below).
+You should also set some flags **CREATE_GUIS=on** to enable the graphical user interfaces (GUI) and **CREATE_LIB_MATH=on** to enable the mathematical library.
+If you are going to use CODYCO modules please set the flag BUILD_SHARED_LIBS=on (toggle to see it).
 If you are not sure what other flags do, don't change the default values.
+
+We advise to either:
+
+1. NOT install - keep a local copy of your binary and add the /bin folder to your PATH
+
+2. install locally in a folder that you can easily access with your account and not as root: for example, ~/icub/software, and not the default /usr/local.
+This can be done by changing the flag CMAKE_INSTALL_PREFIX when you do ccmake.
+If you keep /usr/local, then you will have to install by doing sudo make install.
+If you change into **~/icub/software** (or any path in your home), then you can install with a simple make install (without sudo).
+The advantage of having installed binaries is that you can test compiled versions without overwriting a functioning binary (useful for debugging). Once done configuring, press **c** until **g** becomes an option, then press **g** to generate and exit.
 
 You can now compile:
 
@@ -147,29 +164,28 @@ make
 <OPTIONAL> make install
 ```
 
-We advise to either:
-1. NOT install - keep a local copy of your binary and add the /bin folder to your PATH
-2. install locally in a folder that you can easily access with your account and not as root: for example, /home/icub/software, and not the default /usr/local.
-This can be done by changing the flag CMAKE_INSTALL_PREFIX when you do ccmake.
-If you keep /usr/local, then you will have to install by doing sudo make install.
-If you change into /home/icub/software (or any path in your home), then you can install with a simple make install (without sudo).
-The advantage of having installed binaries is that you can test compiled versions without overwriting a functioning binary (useful for debugging).
-If you choose /home/icub/software as installation prefix, once you do make install you will have the following folders:
+If you choose /home/$USER/icub/software as installation prefix, once you do make install you will have the following folders:
 ```
-/home/icub/software/bin => to be added to PATH
-/home/icub/software/lib => to be added to LD_LIBRARY_PATH
+/home/$USER/icub/software/bin => to be added to PATH
+/home/$USER/icub/software/lib => to be added to LD_LIBRARY_PATH
 ```
 
-In your bashrc, you should have the following variables now:
+In your bashrc, you should now have the following variables:
 ```
 export YARP_ROBOT_NAME=iCubNancy01
-export YARP_DIR=/home/icub/software/src/yarp/build
-export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/icub/software/share/yarp
-export PATH=$PATH:/home/icub/software/bin
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/icub/software/lib
+export YARP_DIR=/home/$USER/icub/software/src/yarp/build
+export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/$USER/icub/software/share/yarp
+export PATH=$PATH:/home/$USER/icub/software/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/$USER/icub/software/lib
 ```
 Note that if you choose to not do make install, then you have to add the /bin and /lib folders inside your /build.
 
+Before proceeding run:
+
+```
+source /home/$USER/icub/software/bashrc_icub
+```
+to load the required environment variables
 
 ## 4) Install ICUB
 
@@ -187,7 +203,7 @@ ccmake ..
 ```
 
 Again, there are some flags to be set.
-If you choose the local installation, change CMAKE_INSTALL_PREFIX to /home/icub/software or to the location of your choice.
+If you choose the local installation, change CMAKE_INSTALL_PREFIX to **~/icub/software** or to the location of your choice.
 For the flags, set:
 
 ```
@@ -196,6 +212,7 @@ ENABLE_icubmod_cartesiancontrollerserver ON
 ENABLE_icubmod_gazecontrollerclient      ON
 ICUB_SHARED_LIBRARY ON
 ```
+(ICUB_SHARED_LIBRARY is found in advanced mode)
 
 Now you can compile:
 
@@ -208,13 +225,13 @@ Remember to do make install only if you choose to install on a local folder.
 
 Now you should have the following environmental variables in your bashrc:
 ```
-export ICUB_DIR=/home/icub/software/src/icub-main/build/
-export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/icub/software/share/yarp:/home/icub/software/share/iCub
+export ICUB_DIR=/home/$USER/icub/software/src/icub-main/build/
+export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/$USER/icub/software/share/yarp:/home/$USER/icub/software/share/iCub
 ```
 If you installed everything in /home/icub/software, then PATH and LD_LIBRARY_PATH are already ok:
 ```
-export PATH=$PATH:/home/icub/software/bin
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/icub/software/lib:/home/icub/software/src/Ipopt/build/lib
+export PATH=$PATH:/home/$USER/icub/software/bin
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/$USER/icub/software/lib:/home/$USER/icub/software/src/Ipopt/build/lib
 ```
 
 
@@ -224,14 +241,14 @@ The best way to test your installation is to run one of the tutorials.
 Download the project here: https://github.com/robotology/icub-tutorials
 
 ```
-cd /home/icub/software/src
+cd /home/$USER/icub/software/src
 git clone https://github.com/robotology/icub-tutorials
 ```
 
 ### motorControlBasic
 We start by trying motorControlBasic:
 ```
-cd motorControlBasic
+cd icub-tutorials/src/motorControlBasic
 mkdir build
 cd build
 ccmake ..
@@ -282,8 +299,14 @@ Check the instructions on tutorial_cartesian_interface.cpp to discover why we ne
 
 => on terminal tab 4:
 ```
-simCartesianControl
+yarprobotinterface –context simCartesianControl
 ```
+> **Note**: If yarprobotinterface.ini is not found do:
+>
+>```
+export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/$USER/icub/software/share/iCub/contexts/simCartesianControl
+```
+
 => on terminal tab 5:
 ```
 iKinCartesianSolver --context simCartesianControl --part left_arm
@@ -325,13 +348,10 @@ The default simulator coming with icub-main, iCub_SIM, is based on ODE. It is ve
 >The installation tutorials for Gazebo are in its official page: http://gazebosim.org/tutorials?cat=install  
 >The installation notes for Ubuntu are here: http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
 
-Quick instructions:
+Very quick instructions:
 ```
-sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
-wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
-sudo apt-get update
-sudo apt-get install gazebo7
-sudo apt-get install libgazebo7-dev
+sudo apt-get install curl
+curl -ssL http://get.gazebosim.org | sh
 ```
 
 To test if gazebo is installed, now type:
@@ -443,7 +463,7 @@ export CODYCO_SUPERBUILD_DIR=/home/icub/software/src/codyco-superbuild/build
 export YARP_DATA_DIRS=$YARP_DATA_DIRS:$CODYCO_SUPERBUILD_ROOT/build/install/share/codyco
 
 # Modify your paths with: (explanation: it is not in software/bin since you don't do the make install)
-export PATH=$PATH:$CODYCO_SUPERBUILD_ROOT/build/install/bin 
+export PATH=$PATH:$CODYCO_SUPERBUILD_ROOT/build/install/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CODYCO_SUPERBUILD_ROOT/build/install/lib/
 ```
 Apparently, after having update the path configuration (source ~/.bashrc), you have to write to configure library the command:
@@ -478,17 +498,17 @@ Terminal 4:
 ```
 wholeBodyDynamicsTree --autoconnect --robot icubGazeboSim
 ```
-Terminal 5: 
+Terminal 5:
 ```
-./twoFeetStandingIdleAndCalib.sh 
+./twoFeetStandingIdleAndCalib.sh
 ```
 Terminal 6:
 ```
 matlab
 ```
-Then, in Matlab, launch torqueBalancing.mdl (or torqueBalancing2012b.mdl if you are in matlab 2012) in /home/icub/software/src/codyco-superbuild/main/WBIToolboxControllers/controllers/torqueBalancing. If you see iCub doing yoga, congratulation! If not, contact misaki43. 
+Then, in Matlab, launch torqueBalancing.mdl (or torqueBalancing2012b.mdl if you are in matlab 2012) in /home/icub/software/src/codyco-superbuild/main/WBIToolboxControllers/controllers/torqueBalancing. If you see iCub doing yoga, congratulation! If not, contact misaki43.
 Remark 1: I prefer open the simulink program torqueBalancing.mdl and to click on the run button in Simulink to see how the program run).
-Remark 2: If I launch the program to the end, the robot finishes to fall. 
+Remark 2: If I launch the program to the end, the robot finishes to fall.
 
 ## 8) Install other iCub code
 
@@ -498,11 +518,3 @@ Here a list:
 https://github.com/robotology/icub-contrib-common
 
 <<<<more instructions to come>>>
-
-
-
-
-
-
-
-
