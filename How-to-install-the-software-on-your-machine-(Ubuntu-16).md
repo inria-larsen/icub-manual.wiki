@@ -299,7 +299,7 @@ Check the instructions on tutorial_cartesian_interface.cpp to discover why we ne
 
 => on terminal tab 4:
 ```
-yarprobotinterface –context simCartesianControl
+yarprobotinterface --context simCartesianControl
 ```
 > **Note**: If yarprobotinterface.ini is not found do:
 >
