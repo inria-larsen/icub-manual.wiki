@@ -35,11 +35,18 @@ Second step : disconnect forearm wires
 
 -   Remove the white connector. It is the emergency stop circuit.
 
--   Disconnect the cards. There are 3 (B2, B3 and B4), each one is
-    connected with 2 plugs. The 4-pins connectors are linked to the
-    filters and are interchangeables. The 8-pins connectors are power
-    supply circuit (in theory also interchangeables), the original links
-    are L3-B2, L4-B3 and L5-B4.
+-   Remove the N7 and 2N1 connectors.
+
+-   Disconnect the cards. There are 3 (1B2, 1B3 and 1B4), each one is
+    connected with one 8-pins connectors, which carries power
+    supply (in theory also interchangeables), the original links
+    are
+
+| cable | board |
+|-------|-------|
+| L3    | 1B4   |
+| L4    | 1B2   |
+| L5    | 1B3   |
 
 All forearm wires should now be totally free.
 
