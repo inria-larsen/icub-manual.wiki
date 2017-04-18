@@ -1,6 +1,6 @@
 Welcome to the icub-manual wiki!
 
-## Before the installation
+### Before the installation
 
 * [Git cheatsheet and tricks](https://github.com/inria-larsen/icub-manual/wiki/Git-cheatsheet-and-helpful-commands)
 
