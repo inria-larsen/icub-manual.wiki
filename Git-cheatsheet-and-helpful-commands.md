@@ -18,14 +18,19 @@
 
 * How to push a local modification
 
-``
-git add <name_of_files>
-git commit -m "message" 
-git pull
-git push
-``
+```
+    git add <name_of_files>
+    git commit -m "message" 
+    git pull
+    git push
+```
+
 
 ## Tricks and configs
+
+* How to check the current URL of your repository:
+
+`` git remote -v ``
 
 * How to change the URL of the repository:
 
