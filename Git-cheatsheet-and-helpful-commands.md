@@ -1,3 +1,7 @@
+## Cheatsheets 
+
+[https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf](https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf)
+
 ## The usual pipelines
 
 * Clone a repository 
