@@ -1,5 +1,9 @@
 Welcome to the icub-manual wiki!
 
+## Before the installation
+
+* [Git cheatsheet and tricks](https://github.com/inria-larsen/icub-manual/wiki/Git-cheatsheet-and-helpful-commands)
+
 ### Installation
 
 * [Installation on Ubuntu 16](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu-16))
