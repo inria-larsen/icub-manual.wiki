@@ -40,11 +40,6 @@ fi
 export code=/home/icub/software/src
 
 
-#IPOPT
-#----------------------------------------
-export IPOPT_DWN_DIR=$code/Ipopt
-export IPOPT_DIR=$IPOPT_DWN_DIR/build
-
 #YARP
 #----------------------------------------
 
@@ -124,10 +119,9 @@ export PATH=$PATH:$CODYCO_SUPERBUILD_ROOT/build/install/bin
 
 # LD_LIBRARY 
 #----------------------------------------
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/icub/software/lib:/home/icub/software/src/Ipopt/build/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/icub/software/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CODYCO_SUPERBUILD_ROOT/build/install/lib/
 
-export LD_RUN_PATH=$LD_RUN_PATH:/home/icub/software/src/Ipopt/build/lib
 
 
 #----------------------------------------
