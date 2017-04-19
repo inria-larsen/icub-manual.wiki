@@ -65,6 +65,15 @@ export YARP_ROBOT_NAME=iCubNancy01
 
 ## 2) IPOPT
 IPOPT is an optimization library used in many icub modules, such as the kinematics and Cartesian modules.
+
+UPDATE!
+
+It is no longer needed to install it manually, you can use apt-get:
+```
+sudo apt-get install coinor-libipopt-dev
+```
+
+OLD MANUAL WAY (DEPRECATED):
 The only option here is to install it manually. From the list of dependencies we know that the recommended version is Ipopt-3.11.7.
 In case you want to try other versions, the source files are here:
 http://www.coin-or.org/download/source/Ipopt/
