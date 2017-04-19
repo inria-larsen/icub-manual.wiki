@@ -73,69 +73,6 @@ It is no longer needed to install it manually, you can use apt-get:
 sudo apt-get install coinor-libipopt-dev
 ```
 
-OLD MANUAL WAY (DEPRECATED):
-The only option here is to install it manually. From the list of dependencies we know that the recommended version is Ipopt-3.11.7.
-In case you want to try other versions, the source files are here:
-http://www.coin-or.org/download/source/Ipopt/
-
-We summarise the [original instructions](http://wiki.icub.org/wiki/Installing_IPOPT) bellow.
-
-```
-cd /home/icub/software/src
-wget http://www.coin-or.org/download/source/Ipopt/Ipopt-3.11.7.zip
-unzip Ipopt-3.11.7
-ln -s Ipopt-3.11.7 Ipopt
-```
-
-Enter the folder `Ipopt/ThirdParty` and get the updates for ASL, Blas, Lapack, Metis, Mumps:
-
-```
-cd ASL
-./get.ASL
-cd ../Blas
-./get.Blas
-cd ../Lapack
-./get.Lapack
-cd ../Metis
-./get.Metis
-cd ../Mumps
-./get.Mumps
-```
-
-for all folders in `ThirdParty` (expect HSL, HSLold).
-
-To build IPOPT, you need to create the usual `/build` folder and add it to your `bashrc` with a dedicated environment variable.
-
-```
-export IPOPT_DIR=/home/$USER/icub/software/src/Ipopt/build
-```
-
-To build, do:
-```
-cd Ipopt
-mkdir build
-cd build
-../configure
-make
-make install
-```
-
-If you are having compilation errors due to some missing random generators, this is probably due to a g++ conflict (see this post for more info: https://github.com/JuliaOpt/Ipopt.jl/issues/13).
-We solved it by doing:
-
-```
-../configure coin_skip_warn_cxxflags=yes
-```
-
-Then make normally.
-
-At the end, you may need to update some environmental variables in your bashrc and most importantly add Ipopt libs in  LD_LIBRARY_PATH and LD_RUN_PATH.
-
-```
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/$USER/icub/software/src/Ipopt/build/lib
-export LD_RUN_PATH=$LD_RUN_PATH:/home/$USER/icub/software/src/Ipopt/build/lib
-```
-
 
 ## 3) Install YARP
 The project github repository is here: https://github.com/robotology/yarp
