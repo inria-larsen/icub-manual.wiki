@@ -250,8 +250,8 @@ yarprobotinterface --context simCartesianControl
 > **Note**: If yarprobotinterface.ini is not found do:
 >
 >```
-export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/$USER/icub/software/share/iCub/contexts/simCartesianControl
-```
+> export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/$USER/icub/software/share/iCub/contexts/simCartesianControl
+> ```
 
 => on terminal tab 5:
 ```
@@ -463,4 +463,4 @@ Here a list:
 
 https://github.com/robotology/icub-contrib-common
 
-<<<<more instructions to come>>>
+<<< more instructions to come >>>
