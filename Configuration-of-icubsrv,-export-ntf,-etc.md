@@ -1,4 +1,14 @@
+## Standard configuration with exports on IIT laptop
+
 ### Laptop configuration (icubsrv, laptop from IIT)
+
+You can see the shared with showmount:
+```
+icub@icubsrv:~$ showmount -e icubsrv
+Export list for icubsrv:
+/exports/local_yarp 10.0.0.0/255.255.255.0
+/exports/code       10.0.0.0/255.255.255.0
+```
 
 File: /etc/fstab
 ```
@@ -51,6 +61,19 @@ RPCSVCGSSDOPTS=""
 # Options for rpc.nfsd.
 RPCNFSDOPTS=""
 ```
+
+### PC104 (iCub)
+
+The configuration file for mounting the exports is in ``/etc/rciCub.d/mounts.list``:
+
+```
+10.0.0.1....
+```
+
+
+
+
+## Installation of exports from icub01
 
 ### On icub01
 
