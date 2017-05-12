@@ -38,7 +38,8 @@ else
     export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/home/icub/software/src/icub-gazebo:$code/icub-gazebo-wholebody/models:/home/icub/software/share/gazebo/models
 fi
 
-export  GAZEBO_RESOUCRCE_PATH = ${GAZEBO_RESOUCRCE_PATH}:/home/icub/software/share/gazebo/worlds
+#Don't work yet
+#export  GAZEBO_RESOUCRCE_PATH = ${GAZEBO_RESOUCRCE_PATH}:/home/icub/software/share/gazebo/worlds
 
 
 #YARP
