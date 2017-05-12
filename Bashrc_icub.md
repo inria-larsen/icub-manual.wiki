@@ -23,6 +23,10 @@ echo "Exporting iCub environment variables from specific file.."
 #----------------------------------------
 export PATH=$PATH:/home/icub/Documents/MATLAB/bin
 
+#### yarp & icub related variables ###
+
+export code=/home/icub/software/src
+
 
 #GAZEBO VARIABLES
 #----------------------------------------
@@ -31,13 +35,10 @@ export GAZEBO_PLUGIN_PATH=$GAZEBO_PLUGIN_PATH:/home/icub/software/lib
 if [ -z "$GAZEBO_MODEL_PATH" ]; then
     export GAZEBO_MODEL_PATH=/home/icub/software/src/icub-gazebo
 else
-    export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/home/icub/software/src/icub-gazebo
+    export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/home/icub/software/src/icub-gazebo:$code/icub-gazebo-wholebody/models:/home/icub/software/share/gazebo/models
 fi
 
-
-#### yarp & icub related variables ###
-
-export code=/home/icub/software/src
+export  GAZEBO_RESOUCRCE_PATH = ${GAZEBO_RESOUCRCE_PATH}:/home/icub/software/share/gazebo/worlds
 
 
 #YARP
