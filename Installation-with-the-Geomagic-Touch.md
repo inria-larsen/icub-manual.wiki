@@ -86,9 +86,7 @@ and run
 ``` 
 /opt/geomagic_touch_device_driver/Geomagic_Touch_Setup
 ```
-Normally, if your computer is well connected to the geomagic touch, the device model is Geomagic Touch, then click on "pairing" and click on the geomagic button on its back: ![geomagic_pairing_button](https://drive.google.com/file/d/0B9sXstBzNOiuMjlUdWhLWkVhVk0/view?usp=sharing).
-
- Now run
+Normally, if your computer is well connected to the geomagic touch, the device model is Geomagic Touch, then click on "pairing" and click on the geomagic button on its back, as shown in [this photo](https://drive.google.com/file/d/0B9sXstBzNOiuMjlUdWhLWkVhVk0/view?usp=sharing).  Now run
 ```
 /opt/geomagic_touch_device_driver/Geomagic_Touch_Diagnostic
 ```
