@@ -1,9 +1,7 @@
-
-
 # Installation notes (on wall-e)
 
 ## Software
-linux drivers and development tools are available at http://dsc.sensable.com/index.asp (if this link does not work anymore try http://developer.geomagic.com or google "openhaptics". This is a forum, one must be logged in to see the content.
+Linux drivers and development tools are available at http://dsc.sensable.com/index.asp (if this link does not work anymore try http://developer.geomagic.com or google "openhaptics". This is a forum, one must be logged in to see the content.
 
 Installed software so far (june 3rd 2016):
 * the driver for ubuntu 14.04 using the default install script. 2 utilities are provided: setup and diagnostic.
@@ -13,9 +11,10 @@ Look for ```geomagic_touch_device_driver_2016.1-1-amd64.tar.gz``` or similar, th
 
 ### Warning
 
-* The geomagic driver ships with an outdated version of QT5 that is installed in its lib/ path (set ld.co.conf or LD_LIBRARY_PATH to not interfere with other QT programs, icub GUIs for instance). 
-> **Important: About this version of Qt**  
-> In the "install" script you launch to install geomagic, you can read the following lines:  
+* The Geomagic driver ships with an outdated version of QT5 that is installed in its lib/ path. Here we suggest you a way to avoid this version to not interfere with other QT programs (iCub GUIs for instance). 
+
+* Explanation about this version of Qt:
+> In the "install" script that you launch to install the Geomagic, you can read the following lines:  
 > ```sh
 >  #Set path for GTDD_HOME, LD_LIBRARY_PATH, QT_PLUGIN_PATH
 >  echo -n "SETTING ENVIRONMENT VARIABLES ..... "
@@ -24,9 +23,13 @@ Look for ```geomagic_touch_device_driver_2016.1-1-amd64.tar.gz``` or similar, th
 >  echo "export QT_PLUGIN_PATH=/opt/geomagic_touch_device_driver/lib/plugins" >> /etc/profile.d/geomagic.sh
 > ```
 >
->So, even if you choose a folder to install the software, it will add the QT path and change the LD_LIBRARY_PATH thanks to the file `geomagic.sh` (which is launch directly when you open a terminal). Then, this is this old QT5 version that is used. So, you have to move this `geomagic.sh` file in another directory (e.g. not in `/etc/profile.d`) and create a script that launch either this `geomagic.sh` and your program.  
+So, even if you choose a folder to install the software, it will add the QT path and change the LD_LIBRARY_PATH thanks to the file `geomagic.sh` (which is launch directly when you open a terminal). Then, this is this old QT5 version that is used. 
 
-* The doc for the yarp drivers says:
+* Solution:  
+You can move this `geomagic.sh` file in another directory (e.g. not in `/etc/profile.d`) and create a script that launch either this `geomagic.sh` and your program.  
+
+* Another environment variable to take care:  
+The doc for the yarp drivers says:
 > In Linux, remember to set LC_NUMERIC=en_US.UTF-8 in the environment, prior to pairing the device.
 > This will make the driver work outside US.
 
