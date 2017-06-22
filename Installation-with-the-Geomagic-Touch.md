@@ -21,6 +21,27 @@
 
 # Installation notes (on wall-e)
 
+## Software
+linux drivers and development tools are available at http://dsc.sensable.com/index.asp (if this link does not work anymore try http://developer.geomagic.com or google "openhaptics". This is a forum, one must be logged in to see the content.
+
+Installed software so far (june 3rd 2016):
+* the driver for ubuntu 14.04 using the default install script. 2 utilities are provided: setup and diagnostic.
+
+Look for ```geomagic_touch_device_driver_2016.1-1-amd64.tar.gz``` or similar, then run the provides ```install``` script (as root).
+* the sdk. It seems to work when the proper environment variable is defined. Look for ```openhaptics_3.4-0-developer-edition-amd64.tar.gz``` and launch the provided ```install``` script (as root).
+
+As specified in the README, you have to "pair" the device using /opt/geomagic_touch_device_driver/Geomagic_Touch_Setup (see the doc in /opt/geomagic_touch_device_driver/hardware_documentation) 
+
+* yarp (from github bleeding edge)
+
+* yarp haptic devices (from github: https://github.com/robotology/haptic-devices)
+
+* icub main
+
+* icub contrib
+
+* gazebo 7
+
 ## Hardware
 
 * Power supply
@@ -45,27 +66,6 @@ Plug the device. The connection may take a few seconds to be active.
 Important information about our haptic device:
 Device serial number: 15089002443
 
-
-## Software
-linux drivers and development tools are available at http://dsc.sensable.com/index.asp (if this link does not work anymore try http://developer.geomagic.com or google "openhaptics". This is a forum, one must be logged in to see the content.
-
-Installed software so far (june 3rd 2016):
-* the driver for ubuntu 14.04 using the default install script. 2 utilities are provided: setup and diagnostic.
-
-Look for ```geomagic_touch_device_driver_2016.1-1-amd64.tar.gz``` or similar, then run the provides ```install``` script (as root).
-* the sdk. It seems to work when the proper environment variable is defined. Look for ```openhaptics_3.4-0-developer-edition-amd64.tar.gz``` and launch the provided ```install``` script (as root).
-
-As specified in the README, you have to "pair" the device using /opt/geomagic_touch_device_driver/Geomagic_Touch_Setup (see the doc in /opt/geomagic_touch_device_driver/hardware_documentation) 
-
-* yarp (from github bleeding edge)
-
-* yarp haptic devices (from github: https://github.com/robotology/haptic-devices)
-
-* icub main
-
-* icub contrib
-
-* gazebo 7
 
 # Usage
 
