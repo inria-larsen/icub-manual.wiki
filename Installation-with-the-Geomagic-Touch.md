@@ -1,4 +1,17 @@
-# Notes
+
+
+# Installation notes (on wall-e)
+
+## Software
+linux drivers and development tools are available at http://dsc.sensable.com/index.asp (if this link does not work anymore try http://developer.geomagic.com or google "openhaptics". This is a forum, one must be logged in to see the content.
+
+Installed software so far (june 3rd 2016):
+* the driver for ubuntu 14.04 using the default install script. 2 utilities are provided: setup and diagnostic.
+
+Look for ```geomagic_touch_device_driver_2016.1-1-amd64.tar.gz``` or similar, then run the provides ```install``` script (as root).
+* the sdk. It seems to work when the proper environment variable is defined. Look for ```openhaptics_3.4-0-developer-edition-amd64.tar.gz``` and launch the provided ```install``` script (as root).
+
+### Warning
 
 * The geomagic driver ships with an outdated version of QT5 that is installed in its lib/ path (set ld.co.conf or LD_LIBRARY_PATH to not interfere with other QT programs, icub GUIs for instance). 
 > **Important: About this version of Qt**  
@@ -19,16 +32,6 @@
 
 **Do it !** even if everything seems to work fine (geomagic tools, yarpdev running happily...), not doing it results in wrong (or fixed) positions for the arm.
 
-# Installation notes (on wall-e)
-
-## Software
-linux drivers and development tools are available at http://dsc.sensable.com/index.asp (if this link does not work anymore try http://developer.geomagic.com or google "openhaptics". This is a forum, one must be logged in to see the content.
-
-Installed software so far (june 3rd 2016):
-* the driver for ubuntu 14.04 using the default install script. 2 utilities are provided: setup and diagnostic.
-
-Look for ```geomagic_touch_device_driver_2016.1-1-amd64.tar.gz``` or similar, then run the provides ```install``` script (as root).
-* the sdk. It seems to work when the proper environment variable is defined. Look for ```openhaptics_3.4-0-developer-edition-amd64.tar.gz``` and launch the provided ```install``` script (as root).
 
 ## System
 
@@ -166,7 +169,3 @@ make
 ./bin/test_simple --robot icubGazeboSim --part left_arm
 ```
 If all is well the left arm in the simulator should follow the haptic device (a bit slowly at the moment....). The movements should mimic the movements of the user's left arm (e.g. it might be simpler to have the haptic arm on your left)
-
-## teleop-icub
-
-```teleop-icub``` is an more complete example shipped with the yarp haptic drivers.
