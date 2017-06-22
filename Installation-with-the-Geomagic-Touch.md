@@ -30,26 +30,6 @@ Installed software so far (june 3rd 2016):
 Look for ```geomagic_touch_device_driver_2016.1-1-amd64.tar.gz``` or similar, then run the provides ```install``` script (as root).
 * the sdk. It seems to work when the proper environment variable is defined. Look for ```openhaptics_3.4-0-developer-edition-amd64.tar.gz``` and launch the provided ```install``` script (as root).
 
-As specified in the README, you have to "pair" the device using /opt/geomagic_touch_device_driver/Geomagic_Touch_Setup (see the doc in /opt/geomagic_touch_device_driver/hardware_documentation) 
-Also, you have to calibrate the geomagic with /opt/geomagic_touch_device_driver/Geomagic_Touch_Diagnostic.
-
-* yarp (from github bleeding edge)
-
-* yarp haptic devices (from github: https://github.com/robotology/haptic-devices)
-
-* icub main
-
-* icub contrib
-
-* gazebo 7
-
-## Hardware
-
-* Power supply
-* ethernet using provided usb-to-ethernet device
-
-There is no on/off button, unplug if necessary... :-(
-
 ## System
 
 A "link-local" connection linked with the USB-ethernet adapter has been created. It should be automatically configured when the device is connected. 
@@ -57,7 +37,7 @@ A "link-local" connection linked with the USB-ethernet adapter has been created.
 Instructions for a standard ubuntu 14.04:
 * create a new connection (look for the network manager icon then ```edit connections...```, then ```add``` a new one)
 * choose and create an ```Ethernet``` connection
-* choose a meaningful name for the connection if needed
+* choose a meaningful name for the connection (geomagic)
 * in the Ethernet tab: choose the device MAC address (most probably the one associated with eth1 on a standard laptop)
 * in the IPv4 Settings tab, choose the ```Link-Local Only``` method
 * save
@@ -68,7 +48,30 @@ Important information about our haptic device:
 Device serial number: 15089002443
 
 
+As specified in the README, you have to "pair" the device using /opt/geomagic_touch_device_driver/Geomagic_Touch_Setup (see the doc in /opt/geomagic_touch_device_driver/hardware_documentation/Geomagic Touch_User_Guide.pdf part RUN GEOMAGIC TOUCH SETUP TO IDENTIFY AND PAIR THE DEVICE) 
+Also, you have to calibrate the geomagic with /opt/geomagic_touch_device_driver/Geomagic_Touch_Diagnostic.
+
+
+
+## Hardware
+
+* Power supply
+* ethernet using provided usb-to-ethernet device
+
+There is no on/off button, unplug if necessary... :-(
+
 # Usage
+
+Before being able to use it with yarp and iCub, you need to install:
+* yarp (from github bleeding edge)
+
+* yarp haptic devices (from github: https://github.com/robotology/haptic-devices)
+
+* icub main
+
+* icub contrib
+
+* gazebo 7 (or more recent)
 
 ## yarp drivers
 Run
