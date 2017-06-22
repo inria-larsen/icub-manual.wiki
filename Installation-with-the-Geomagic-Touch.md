@@ -81,7 +81,7 @@ Before being able to use it with yarp and iCub, you need to install:
 * yarp (from github bleeding edge)
 
 * yarp haptic devices (from github: https://github.com/robotology/haptic-devices)
-
+Note: you will have to modify $hapticdevice_DIR/share/hapticdevice/context/geomagic/geomagic.xml to put in the id parameter the name of your device (geomagic)
 * icub main
 
 * icub contrib
