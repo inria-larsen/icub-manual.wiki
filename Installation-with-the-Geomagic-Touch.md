@@ -50,7 +50,16 @@ Device serial number: 15089002443
 
 As specified in the README, you have to "pair" the device using /opt/geomagic_touch_device_driver/Geomagic_Touch_Setup (see the doc in /opt/geomagic_touch_device_driver/hardware_documentation/Geomagic Touch_User_Guide.pdf part RUN GEOMAGIC TOUCH SETUP TO IDENTIFY AND PAIR THE DEVICE) 
 Also, you have to calibrate the geomagic with /opt/geomagic_touch_device_driver/Geomagic_Touch_Diagnostic.
-
+To summarize, do:
+/opt/geomagic_touch_device_driver/Geomagic_Touch_Setup
+An GUI is then open. In this GUI, do:
+Add a "Device Name" that correspond to the connection (geomagic).
+Then, click on the "Pairing" button. 
+on the haptic device, click on the "Pairing" button (on its back, as shown in [this photo](https://drive.google.com/file/d/0B9sXstBzNOiuMjlUdWhLWkVhVk0/view?usp=sharing).
+The connexion should be done, in the GUI click on "Apply" and then "Ok". Next time, you will have to select this device name and re-do the pairing.
+By launching 
+/opt/geomagic_touch_device_drie/Geomagic_Touch_Diagnostic
+and by following the instruction, you should calibrate the Haptic Device and see how to use it.
 
 
 ## Hardware
