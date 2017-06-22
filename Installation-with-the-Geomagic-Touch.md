@@ -31,6 +31,7 @@ Look for ```geomagic_touch_device_driver_2016.1-1-amd64.tar.gz``` or similar, th
 * the sdk. It seems to work when the proper environment variable is defined. Look for ```openhaptics_3.4-0-developer-edition-amd64.tar.gz``` and launch the provided ```install``` script (as root).
 
 As specified in the README, you have to "pair" the device using /opt/geomagic_touch_device_driver/Geomagic_Touch_Setup (see the doc in /opt/geomagic_touch_device_driver/hardware_documentation) 
+Also, you have to calibrate the geomagic with /opt/geomagic_touch_device_driver/Geomagic_Touch_Diagnostic.
 
 * yarp (from github bleeding edge)
 
