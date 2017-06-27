@@ -38,9 +38,11 @@ TODO: Give a picture with the location to maintain the robot.
   > **Remark:** on the _PC104_ terminal (the white one), you can read some information and see if there is errors. The yarplogger GUI gives other pieces of information to complete it. I advise you to keep selected only the errors ones (not the warning and so on) because otherwise, there is too much information to be readable.  
 
 10. You can **now release the emergency stop button**.  
-11. **On the _PC104_, launch `robotInterface`**. Some error messages might appeared. In that case, stop robotInterface, use the command `yarp clean`, then position the robot manually in a equilibrium state before switching off the motors. Wait a little and launch it again.  
+11. **On the _PC104_, launch `yarpRobotInterface`**. Some error messages might appeared. In that case, stop yarpRobotInterface, use the command `yarp clean`, then position the robot manually in a equilibrium state before switching off the motors. Wait a little and launch it again.  
 12. Now, you can **launch yarpmotorgui on the _ICUB01_ PC in a new terminal**. Through this interface, you can change the orders that are given to the robot's motors to avoid some errors and to replace it correctly. You can also see and change the current compliance/interaction mode.  
-13. Now, you can launch whatever you want. Usually, you will need to launch the _iKinCartesianSolver_ for the limb(s) you have to control. Moreover, if you want to have information about the torques launch the _wholebodyDynamics_ and the _imufilter_ programs. To do that, select one by one the programs, click right on it and click on "run". Then, click on "connect".  
+13. Now, you can launch whatever you want.
+  - Applications can be loaded in `yarpmanager` from the folder `/home/icub/software/src/icub_applications/icub-xml` on _ICUB01_. The main applications are in `NANCY: icub_STARTUP_HEAD_v2`
+  - Usually, you will need to launch the _iKinCartesianSolver_ for the limb(s) you have to control. Moreover, if you want to have information about the torques launch the _wholebodyDynamics_ and the _imufilter_ programs. To do that, select one by one the programs, click right on it and click on "run". Then, click on "connect".  
 
   > **Caution:** Don't click on "play" on the menu bar, because it will not launch only the selected program but all program at the same time.
 
