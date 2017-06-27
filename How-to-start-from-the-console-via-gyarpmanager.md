@@ -1,6 +1,6 @@
 You can use many programs to make your life easier from the iCub console, for example:
 * cluster manager
-* gyarpmanager
+* yarpmanager
 * yarpMotorGui
 * iCub_GUI
 
