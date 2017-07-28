@@ -1,14 +1,22 @@
 Follow these guidelines for the installation on Ubuntu 16.04
 
-## 0) environment variables and bashrc file
+## 0) Environment variables (bashrc file)
 
-During the installation, you will need to add many environment variables, typically in a bashrc file.
-You will end up with a lot of exports and new environment variables.
-We strongly suggest you to write them in a separate file, called by bashrc, that you can call for example bashrc_icub, to avoid messing up with the original bashrc.
-This allows novice users to debug more easily.
+During the installation, you will need to add many environment variables, this is typically done in the bashrc file.
+However, you will end up with many new environment variables.
+For this reason, we strongly suggest you to write them in a separate file called from within the original bashrc. So, in order to maintain things organized and avoid messing up with the original bashrc, we will create the file **bashrc_icub**.
 
-Create a file **bashrc_icub** in **/home/$USER/icub/software**.
-Then add these lines into bashrc, at the beginning of the file before the "running interactively" comment:
+This also allows new users to debug more easily =)
+
+Create an empty **bashrc_icub** file in **/home/$USER/icub/software**
+
+Now, open the original bashrc file with your preferred text editor (here, we use gedit):
+
+`
+gedit ~/.bashrc
+`
+
+Then add these lines into bashrc at the beginning of the file just before the "running interactively" comment:
 
 ```
 # iCub software
@@ -56,8 +64,8 @@ sudo apt-get install swig
 sudo apt-get install libeigen3-dev
 ```
 
-At some point YARP and iCub asks for the name of the robot. This is a variable that is used to identify in priority the configuration files of your robot. Our robot is iCubNancy01.
-To automatize the compilation, just modify the bashrc adding:
+At some point, YARP and iCub ask for the name of the robot. This is a variable that is used to identify in priority the configuration files of your robot. Our robot is iCubNancy01.
+To automatize the compilation, you will need to add your first line to **bashrc_icub**. Just insert the following line:
 ```
 export YARP_ROBOT_NAME=iCubNancy01
 ```
@@ -65,10 +73,6 @@ export YARP_ROBOT_NAME=iCubNancy01
 
 ## 2) IPOPT
 IPOPT is an optimization library used in many icub modules, such as the kinematics and Cartesian modules.
-
-UPDATE!
-
-It is no longer needed to install it manually, you can use apt-get:
 ```
 sudo apt-get install coinor-libipopt-dev
 ```
@@ -80,7 +84,7 @@ The detailed instructions for the installations are described here: http://www.y
 Quick instructions:
 
 ```
-cd /home/icub/software/src
+cd /home/$USER/icub/software/src
 git clone https://github.com/robotology/yarp
 cd yarp
 mkdir build
@@ -88,9 +92,14 @@ cd build
 ccmake ..
 ```
 
-When you configure the cmake, you can choose to specify a specific location for the installation by changing the variable CMAKE_INSTALL_PREFIX (see below).
+The first time you open **cmake** to configure your project, a "empty cache" message will appear. Just press **c** to configure cmake the first time, and the cmake variables will be available.
+
+When you configure **cmake**, you can choose to specify a specific location for the installation by changing the variable CMAKE_INSTALL_PREFIX (see below).
+
 You should also set some flags **CREATE_GUIS=on** to enable the graphical user interfaces (GUI) and **CREATE_LIB_MATH=on** to enable the mathematical library.
+
 If you are going to use CODYCO modules please set the flag BUILD_SHARED_LIBS=on (toggle to see it).
+
 If you are not sure what other flags do, don't change the default values.
 
 We advise to either:
@@ -124,14 +133,14 @@ export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/$USER/icub/software/share/yarp
 export PATH=$PATH:/home/$USER/icub/software/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/$USER/icub/software/lib
 ```
-Note that if you choose to not do make install, then you have to add the /bin and /lib folders inside your /build.
+Note that if you choose not to do make install, then you have to add the /bin and /lib folders inside your /build.
 
 Before proceeding run:
 
 ```
 source /home/$USER/icub/software/bashrc_icub
 ```
-to load the required environment variables
+To load the required environment variables
 
 ## 4) Install ICUB
 
@@ -140,7 +149,7 @@ Detailed instructions for the installation are here: http://wiki.icub.org/wiki/L
 Quick instructions:
 
 ```
-cd /home/icub/software/src
+cd /home/$USER/icub/software/src
 git clone https://github.com/robotology/icub-main
 cd icub-main
 mkdir build
@@ -158,7 +167,7 @@ ENABLE_icubmod_cartesiancontrollerserver ON
 ENABLE_icubmod_gazecontrollerclient      ON
 ICUB_SHARED_LIBRARY ON
 ```
-(ICUB_SHARED_LIBRARY is found in advanced mode)
+**ICUB_SHARED_LIBRARY is found in advanced mode**. Press **t** to toggle ccmake to advanced mode. 
 
 Now you can compile:
 
@@ -174,7 +183,7 @@ Now you should have the following environmental variables in your bashrc:
 export ICUB_DIR=/home/$USER/icub/software/src/icub-main/build/
 export YARP_DATA_DIRS=$YARP_DATA_DIRS:/home/$USER/icub/software/share/yarp:/home/$USER/icub/software/share/iCub
 ```
-If you installed everything in /home/icub/software, then PATH and LD_LIBRARY_PATH are already ok:
+If you installed everything in /home/$USER/icub/software, then PATH and LD_LIBRARY_PATH are already ok:
 ```
 export PATH=$PATH:/home/$USER/icub/software/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/$USER/icub/software/lib:/home/$USER/icub/software/src/Ipopt/build/lib
@@ -272,7 +281,7 @@ You should see the iCub arm moving making a circle. Congratulations! Your system
 The tutorial documentation is here: http://wiki.icub.org/iCub/main/dox/html/icub_tutorials.html
 Please read these pages to get more information about YARP and iCub libraries!!!
 
-I strongly recommend to read all tutorials (especially the code), in this order:
+We strongly recommend to read all tutorials (especially the code), in this order:
 
 ```
 misc/relay => shows how to read from a YARP port and write on a YARP port
@@ -340,9 +349,9 @@ At the end of this process, you should have the following lines in the bashrc re
 export GAZEBO_PLUGIN_PATH=$GAZEBO_PLUGIN_PATH:/home/icub/software/lib
 
 if [ -z "$GAZEBO_MODEL_PATH" ]; then
-    export GAZEBO_MODEL_PATH=/home/icub/software/src/icub-gazebo
+    export GAZEBO_MODEL_PATH=/home/$USER/icub/software/src/icub-gazebo
 else
-    export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/home/icub/software/src/icub-gazebo
+    export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/home/$USER/icub/software/src/icub-gazebo
 fi
 ```
 
@@ -358,9 +367,8 @@ gazebo
 Then select one of the iCubs in the model list. For example, iCub with hands. You can start moving the robot joints using the motor-gui interface:
 => on terminal 3:
 ```
-yarpmotorgui
+yarpmotorgui --robot icubSim
 ```
-type the robot name icubGazeboSim then play!
 
 
 ## 7) Install CODYCO
@@ -376,7 +384,7 @@ sudo apt-get install libeigen3-dev build-essential cmake cmake-curses-gui libboo
 
 Quick instructions:
 ```
-cd /home/icub/software/src
+cd /home/$USER/icub/software/src
 git clone https://github.com/robotology/codyco-superbuild.git
 cd codyco-superbuild
 mkdir build
@@ -386,60 +394,67 @@ ccmake ../
 
 Now setting the cmake flags can be a little tricky. Please refer to the installations instructions (https://github.com/robotology/codyco-superbuild) to have more details. In our case we suggest:
 ```
-CMAKE_INSTALL_PREFIX=/home/icub/software => even if for the moment, the superbuild does not support global installation, i.e., there is no make install
-CODYCO_USES_MATLAB=on => necessary if you want to use the Simulink controllers and the WBI
-COYCO_USES_WBI_TOOLBOX=on => useful for the motor friction identification
-CODYCO_USES_WBI_TOOLBOX_CONTROLLERS=on => to download the project containing the codyco controllers in simulink
+CMAKE_INSTALL_PREFIX=/home/$USER/icub/software => even if for the moment, the superbuild does not support global installation, i.e., there is no make install
+CODYCO_USES_MATLAB=on => Required if you want to use the Simulink controllers and the WBI
+COYCO_USES_WBI_TOOLBOX=on => Useful for the motor friction identification
+CODYCO_USES_WBI_TOOLBOX_CONTROLLERS=on => Contains the codyco controllers in Simulink
+CODYCO_USES_MEX_WHOLEBODYMODEL => Matlab MEX interface to the wholeBodyModel C++ interface, 
 ```
-Don't worry about the missing folders/projects as the superbuild will download them automatically if not found. Just pay attention that cmake finds the projects that you already installed (yarp, icub-main etc).
+Don't worry about the missing folders/projects as the superbuild will download them automatically. Just pay attention that cmake finds the projects that you have already installed (yarp, icub-main etc).
 When the cmake is configured, just do
 ```
 make
 ```
-without doing make install as for the moment the global install is not supported.
+> **Note**:  
+>**Without** doing make install as for the moment the global install is not supported.
 
-You also have to add the path of this project in some variables. In your icub_bash add:
+
+
+You also have to add the path of this project in some variables. In **bashrc_icub** add:
 ```
 # CODYCO
 #----------------------------------------
-export CODYCO_SUPERBUILD_ROOT=/home/icub/software/src/codyco-superbuild
-export CODYCO_SUPERBUILD_DIR=/home/icub/software/src/codyco-superbuild/build
+export CODYCO_SUPERBUILD_ROOT=/home/$USER/icub/software/src/codyco-superbuild
 
 # Modify YARP_DATA_DIRS with:
 export YARP_DATA_DIRS=$YARP_DATA_DIRS:$CODYCO_SUPERBUILD_ROOT/build/install/share/codyco
 
-# Modify your paths with: (explanation: it is not in software/bin since you don't do the make install)
+# Modify your paths with:
 export PATH=$PATH:$CODYCO_SUPERBUILD_ROOT/build/install/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CODYCO_SUPERBUILD_ROOT/build/install/lib/
 ```
-Apparently, after having update the path configuration (source ~/.bashrc), you have to write to configure library the command:
+After updating the library path configuration (source ~/.bashrc), you should also run **ldconfig**:
 ```
  sudo ldconfig
 ```
 Finally, you have to configure paths in Matlab:
-Open Matlab. Open or create the file "startup.m" (you can check if it already exists with the command "locate startup.m"). This file has to be in the "matlabroot/toolbox/local" ([more information here](http://fr.mathworks.com/help/matlab/matlab_env/startup-options.html#brlkmbe-1))
 
- In this file, add the following lines.
-```
-  addpath(genpath('/home/icub/software/src/codyco-superbuild/build/install/mex'))
-  addpath(genpath('/home/icub/software/src/codyco-superbuild/build/install/share/WB-Toolbox'))
-```
+The easiest way to do it is to run from within MATLAB the **startup_codyco_superbuild.m** script located at **~/icub/software/src/codyco-superbuild/build/**.  Note that you only need to run it once to configure your MATLAB paths.
 
 You can test your code by following this [link](https://github.com/robotology-playground/WBI-Toolbox-controllers/tree/master/controllers/torqueBalancing) or the following lines.
-First, in your icub bashrc put the robot name to icubGazeboSim since we will test on it. Then:
+
+First, in **bashrc_icub** change the robot name:
+
+`
+export YARP_ROBOT_NAME=icubGazeboSim
+`
 Terminal 1:
 ```
 yarpserver
 ```
-Terminal 2: (Add the icub WITHOUT hands in gazebo, because with hands it fall during the trial)
+Terminal 2: (Add the icub WITHOUT hands in gazebo. Right now, the model with hands causes the simulation to fail)
 ```
 gazebo -slibgazebo_yarp_clock.so
 ```
 
-Terminal 3: (click on the home all button. I think it is normal if there is the warning "no head_zeros" since with the choosed .ini file we don't care how is initialize the head.)
+Terminal 3: (click on the home all button. I think it is normal if there is the warning "no head_zeros" since with the choosed .ini file we don't care how the head is initialized.)
 ```
-yarpmotorgui --from homePoseBalancingLegsZero.ini
+yarpmotorgui --from homePoseBalancingLegsZero.ini --robot icubSim
 ```
+> **Note**:  
+>As of now, the initial configuration from homePoseBalancingLegsZero.ini doesn't seem to be working.
+
+
 Terminal 4:
 ```
 wholeBodyDynamicsTree --autoconnect --robot icubGazeboSim
@@ -452,14 +467,36 @@ Terminal 6:
 ```
 matlab
 ```
-Then, in Matlab, launch torqueBalancing.mdl (or torqueBalancing2012b.mdl if you are in matlab 2012) in /home/icub/software/src/codyco-superbuild/main/WBIToolboxControllers/controllers/torqueBalancing. If you see iCub doing yoga, congratulation! If not, contact misaki43.
-Remark 1: I prefer open the simulink program torqueBalancing.mdl and to click on the run button in Simulink to see how the program run).
-Remark 2: If I launch the program to the end, the robot finishes to fall.
+In Matlab, you need to launch **torqueBalancing.mdl** (or its respective Matlab version) in /home/$USER/icub/software/src/codyco-superbuild/main/WBIToolboxControllers/controllers/torqueBalancing. Open Simulink, hit the **run** button and you should be good to go and see your simulated iCub performing some yoga movements =).
 
-## 8) Install other iCub code
+> **Note**:  
+>As of now, the full simulation leads the robot to fall at the very end of its Yoga presentation.
+
+
+
+# Troubleshoot!
+* Problems with libstdc++
+
+It is common for Matlab to use its own version of a library that it is already provided by the system. This may cause some (or many!) runtime errors. This is further discussed in [WB-Toolbox](https://github.com/robotology/WB-Toolbox) and in [this issue](https://github.com/robotology/codyco-superbuild/issues/141#issuecomment-257892256). As a quick fix to the problem, we preload the system variables (before Matlab has the chance to load its own).
+
+For instance, you can use the same Matlab alias we used. Just add the following line to **bashrc_icub**:
+
+`
+alias matlab_codyco="cd ~/Documents/MATLAB && LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 matlab"
+`
+
+Just **remember** to **run** **matlab_codyco** from now on, instead of matlab. Note, that you can also use:
+
+`
+alias matlab="cd ~/Documents/MATLAB && LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 matlab"
+`
+
+If you don't mind matlab to always preload libstdc++ .
+
+## 8) Install other iCub projects' code.
 
 There are many projects around with code that can be used for iCub.
-Here a list:
+Here's a list:
 
 https://github.com/robotology/icub-contrib-common
 
