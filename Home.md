@@ -9,6 +9,8 @@ Welcome to the icub-manual wiki!
 * [Installation on Ubuntu 16](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu-16))
 * [Installation on Ubuntu 14](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu-14))
 * [A template bashrc](https://github.com/inria-larsen/icub-manual/wiki/Bashrc_icub)
+* Creating a bootbale image for the PC104
+* Configuration of the PC104 - with files
 
 ### Start using the robot
 
