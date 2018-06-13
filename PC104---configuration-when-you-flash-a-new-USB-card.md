@@ -1,3 +1,7 @@
+# Flashing new image of the PC104
+
+* you must use a USB disk of MAX 16GB (bigger than 16GB, the PC104 does not boot)
+
 # Configuration of the PC104 image April 2016
 
 `iCub LIVE image for PC104 version 6.0-16.04.05`
