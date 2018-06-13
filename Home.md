@@ -9,8 +9,8 @@ Welcome to the icub-manual wiki!
 * [Installation on Ubuntu 16](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu-16))
 * [Installation on Ubuntu 14](https://github.com/inria-larsen/icub-manual/wiki/How-to-install-the-software-on-your-machine-(Ubuntu-14))
 * [A template bashrc](https://github.com/inria-larsen/icub-manual/wiki/Bashrc_icub)
-* Creating a bootbale image for the PC104
-* Configuration of the PC104 - with files
+* [Creating a new bootable image for the PC104, i.e. flashing new USB](https://github.com/inria-larsen/icub-manual/wiki/How-to-do-a-new-bootable-USB-key-for-PC104)
+* [Configuration files of the PC104 - useful when you flash a new image of the PC104](https://github.com/inria-larsen/icub-manual/wiki/PC104---configuration-when-you-flash-a-new-USB-card)
 
 ### Start using the robot
 
