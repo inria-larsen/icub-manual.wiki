@@ -20,6 +20,8 @@ At the end it should look like that :
 
 ![](https://raw.githubusercontent.com/inria-larsen/icub-manual/master/images/firmware_updater_discovered.png)
 
+## Ethernet boards
+
 To update any Ethernet firmware (ems4 board with IP address), you have to select a device and press the "Force ETH Maintenance" button.
 
 This allow you to upload an application with the "Upload Application button".
