@@ -11,6 +11,7 @@ Welcome to the icub-manual wiki!
 * [A template bashrc](https://github.com/inria-larsen/icub-manual/wiki/Bashrc_icub)
 * [Creating a new bootable image for the PC104, i.e. flashing new USB](https://github.com/inria-larsen/icub-manual/wiki/How-to-do-a-new-bootable-USB-key-for-PC104)
 * [Configuration files of the PC104 - useful when you flash a new image of the PC104](https://github.com/inria-larsen/icub-manual/wiki/PC104---configuration-when-you-flash-a-new-USB-card)
+* [Firmware update of iCubNancy01](https://github.com/inria-larsen/icub-manual/wiki/Firmware-update-of-iCubNancy01)
 
 ### Start using the robot
 
